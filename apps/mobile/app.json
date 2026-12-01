@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "Bangla Mock Prep",
+    "slug": "bangla-mock-prep",
+    "version": "0.1.0",
+    "scheme": "banglamockprep",
+    "platforms": ["android"],
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "android": { "package": "com.banglamockprep.app" },
+    "plugins": ["expo-router", "expo-sqlite", "expo-font", "expo-secure-store"]
+  }
+}

@@ -1,0 +1,14 @@
+node_modules/
+.next/
+.expo/
+dist/
+coverage/
+*.tsbuildinfo
+*.log
+.env*
+!.env.example
+apps/mobile/android/
+apps/mobile/expo-env.d.ts
+apps/mobile/ios/
+apps/web/next-env.d.ts
+supabase/.temp/
