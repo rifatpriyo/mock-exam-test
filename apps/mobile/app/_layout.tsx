@@ -21,13 +21,11 @@ export default function Layout() {
         headerShadowVisible: false,
         contentStyle: { backgroundColor: color.paper },
       }}>
-        <Stack.Screen name="index" options={{ headerShown: false }} />
+        <Stack.Screen name="(learner)" options={{ headerShown: false }} />
         <Stack.Screen name="account" options={{ title: 'অ্যাকাউন্ট' }} />
-        <Stack.Screen name="practice" options={{ title: 'অনুশীলন' }} />
-        <Stack.Screen name="mocks" options={{ title: 'মক পরীক্ষা' }} />
+        <Stack.Screen name="reset-password" options={{ title: 'পাসওয়ার্ড বদলান' }} />
         <Stack.Screen name="attempt/[id]" options={{ title: 'পরীক্ষা' }} />
         <Stack.Screen name="review/[id]" options={{ title: 'উত্তর পর্যালোচনা' }} />
-        <Stack.Screen name="progress" options={{ title: 'অগ্রগতি' }} />
       </Stack>
     </SessionProvider>
   );

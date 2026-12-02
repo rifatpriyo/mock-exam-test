@@ -1,0 +1,118 @@
+appId: com.banglamockprep.app
+name: Learner practice, interrupted mock, and account isolation
+tags:
+  - release
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "আগের অ্যাকাউন্টে প্রবেশ করুন"
+    timeout: 30000
+- tapOn: "আগের অ্যাকাউন্টে প্রবেশ করুন"
+- tapOn:
+    id: account-email
+- inputText: "learner@banglamock.test"
+- hideKeyboard
+- tapOn:
+    id: account-password
+- inputText: "BanglaMock-Local-2026"
+- hideKeyboard
+- tapOn: "প্রবেশ করুন"
+- extendedWaitUntil:
+    visible:
+      id: tab-index
+    timeout: 20000
+- stopApp
+- launchApp
+- tapOn:
+    id: tab-practice
+- tapOn: "গণিত অনুশীলন"
+- scrollUntilVisible:
+    element:
+      id: choice-0
+    direction: DOWN
+- tapOn:
+    id: choice-0
+- scrollUntilVisible:
+    element: "উত্তর জমা দিন"
+    direction: DOWN
+- tapOn: "উত্তর জমা দিন"
+- assertVisible: "১ / ৩ সঠিক"
+- back
+- tapOn:
+    id: tab-mocks
+- tapOn: "গণিত প্রস্তুতি মক"
+- tapOn: "সময় ধরে মক শুরু করুন"
+- assertVisible: "১ / ৩ প্রশ্ন"
+- assertVisible: "০ / ৩ উত্তর"
+- assertVisible: "পরের প্রশ্ন"
+- scrollUntilVisible:
+    element:
+      id: choice-0
+    direction: DOWN
+- tapOn:
+    id: choice-0
+- extendedWaitUntil:
+    visible: "এই উত্তর সার্ভার নিশ্চিত করেছে"
+    timeout: 15000
+- assertVisible: "১ / ৩ উত্তর"
+- scrollUntilVisible:
+    element: "প্রশ্নের তালিকা"
+    direction: DOWN
+- tapOn: "প্রশ্নের তালিকা"
+- assertVisible: "১ · এখন · নিশ্চিত"
+- assertVisible: "২ · বাকি"
+- back
+- stopApp
+- launchApp
+- tapOn:
+    id: resume-session
+- assertVisible: "১ / ৩ প্রশ্ন"
+- scrollUntilVisible:
+    element: "মক জমা দিন"
+    direction: DOWN
+- tapOn: "মক জমা দিন"
+- assertVisible: "মক জমা দেবেন?"
+- assertVisible: "২টি প্রশ্নের উত্তর বাকি। জমা হলে উত্তর আর বদলাতে পারবেন না।"
+- back
+- assertNotVisible: "মক জমা দেবেন?"
+- tapOn: "মক জমা দিন"
+- tapOn: "নিশ্চিত করে জমা দিন"
+- stopApp
+- launchApp
+- runFlow:
+    when:
+      visible:
+        id: resume-session
+    commands:
+      - tapOn:
+          id: resume-session
+      - assertVisible: "১ / ৩ সঠিক"
+      - back
+- tapOn:
+    id: tab-progress
+- scrollUntilVisible:
+    element: "গণিত প্রস্তুতি মক"
+    direction: DOWN
+- tapOn: "গণিত প্রস্তুতি মক"
+- assertVisible: "১ / ৩ সঠিক"
+- assertVisible: "২ উত্তর নেই"
+- back
+- tapOn:
+    id: tab-index
+- tapOn: "অ্যাকাউন্ট"
+- tapOn: "সাইন আউট"
+- tapOn: "আগের অ্যাকাউন্টে প্রবেশ করুন"
+- tapOn:
+    id: account-email
+- inputText: "other-learner@banglamock.test"
+- hideKeyboard
+- tapOn:
+    id: account-password
+- inputText: "BanglaMock-Local-2026"
+- hideKeyboard
+- tapOn: "প্রবেশ করুন"
+- tapOn:
+    id: tab-progress
+- assertVisible: "একটি অনুশীলন বা মক শেষ করলে এখানে ফলাফল দেখা যাবে।"
+- assertNotVisible: "গণিত প্রস্তুতি মক"

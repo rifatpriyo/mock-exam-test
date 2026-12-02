@@ -1,6 +1,7 @@
 import { createServerClient } from '@supabase/ssr';
-import { createClient } from '@supabase/supabase-js';
+import { createClient, isAuthRetryableFetchError } from '@supabase/supabase-js';
 import { cookies } from 'next/headers';
+import { currentStaffRole } from './editorial';
 import { HttpError } from './http';
 
 export function authConfig() {
@@ -27,21 +28,30 @@ export async function staffClient(writeCookies = false) {
 }
 
 export async function staffUser() {
-  if (!authConfig()) return null;
+  if (!authConfig() || !process.env.DATABASE_URL) return null;
   const auth = await staffClient();
   const { data: { user }, error } = await auth.auth.getUser();
-  return !error && user?.app_metadata.role === 'staff' ? user : null;
+  if (error || !user || user.is_anonymous) return null;
+  const role = await currentStaffRole(user.id);
+  return role ? { id: user.id, role } : null;
+}
+
+export function transientAuthClient() {
+  const config = authConfig();
+  if (!config) throw new HttpError(503, 'Supabase Auth is not configured.');
+  return createClient(config.url, config.key, {
+    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+  });
 }
 
 export async function learnerId(request: Request) {
   const token = /^Bearer ([^\s]+)$/i.exec(request.headers.get('authorization') ?? '')?.[1];
   if (!token) throw new HttpError(401, 'Sign in to continue.');
-  const config = authConfig();
-  if (!config) throw new HttpError(503, 'Supabase Auth is not configured.');
-  const auth = createClient(config.url, config.key, {
-    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
-  });
+  const auth = transientAuthClient();
   const { data: { user }, error } = await auth.auth.getUser(token);
+  if (error && (isAuthRetryableFetchError(error) || error.status === 429 || (error.status ?? 0) >= 500)) {
+    throw new HttpError(503, 'Sign-in verification is temporarily unavailable. Try again.');
+  }
   if (error || !user || user.is_anonymous) throw new HttpError(401, 'Sign in to continue.');
   return user.id;
 }

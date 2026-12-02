@@ -7,7 +7,13 @@
     "platforms": ["android"],
     "orientation": "portrait",
     "userInterfaceStyle": "light",
-    "android": { "package": "com.banglamockprep.app" },
-    "plugins": ["expo-router", "expo-sqlite", "expo-font", "expo-secure-store"]
+    "icon": "./assets/icon.png",
+    "android": {
+      "package": "com.banglamockprep.app",
+      "versionCode": 2,
+      "adaptiveIcon": { "foregroundImage": "./assets/adaptive-icon.png", "backgroundColor": "#145548" }
+    },
+    "plugins": ["expo-router", "expo-sqlite", "expo-font", "expo-secure-store",
+      ["expo-splash-screen", { "image": "./assets/splash.png", "imageWidth": 144, "backgroundColor": "#F8F3E9" }]]
   }
 }

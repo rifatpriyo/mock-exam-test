@@ -3,6 +3,8 @@ node_modules/
 .expo/
 dist/
 coverage/
+test-results/
+playwright-report/
 *.tsbuildinfo
 *.log
 .env*

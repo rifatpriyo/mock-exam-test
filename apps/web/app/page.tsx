@@ -34,6 +34,8 @@ export default function Home() {
           <p className="sample-explanation">{example.explanation}</p>
         </section>
       </main>
+      <footer className="wrap public-footer"><Link href="/support">সহায়তা</Link><Link href="/privacy">গোপনীয়তা</Link>
+        <Link href="/delete-account">শিক্ষার্থী অ্যাকাউন্ট মুছে ফেলুন</Link></footer>
     </>
   );
 }

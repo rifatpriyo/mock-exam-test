@@ -1,0 +1,15 @@
+gradle.beforeProject { project ->
+  ['com.android.application', 'com.android.library'].each { pluginId ->
+    project.pluginManager.withPlugin(pluginId) {
+      project.extensions.getByName('androidComponents').finalizeDsl { android ->
+        android.defaultConfig.externalNativeBuild.cmake.arguments.addAll(
+          '-DCMAKE_JOB_POOLS=qa_compile=2', '-DCMAKE_JOB_POOL_COMPILE=qa_compile'
+        )
+        if (project.path == ':app') {
+          android.externalNativeBuild.cmake.buildStagingDirectory = project.rootProject.file('../../../.expo/c')
+          android.defaultConfig.externalNativeBuild.cmake.arguments.add('-DCMAKE_OBJECT_PATH_MAX=245')
+        }
+      }
+    }
+  }
+}

@@ -1,12 +1,29 @@
 export const topics = [
   { id: 'bangla', name: 'বাংলা', description: 'বানান ও ভাষার ব্যবহার' },
   { id: 'math', name: 'গণিত', description: 'শতকরা, অনুপাত ও গড়' },
-  { id: 'english', name: 'ইংরেজি', description: 'Grammar ও vocabulary' },
+  { id: 'english', name: 'ইংরেজি', description: 'ব্যাকরণ ও শব্দভান্ডার' },
+  { id: 'reasoning', name: 'বিশ্লেষণী দক্ষতা', description: 'যুক্তি, ধারা ও সমস্যা সমাধান' },
 ] as const;
 
 export type TopicId = (typeof topics)[number]['id'];
 export type Choice = 0 | 1 | 2 | 3;
+export type MentorLanguage = 'bangla' | 'banglish';
+export const mentorMessageLimit = 360;
+export type MentorRequest = { language: MentorLanguage; message?: string; previousMessage?: string };
+export type MentorFallback = 'unconfigured' | 'rate_limit' | 'timeout' | 'provider_error' | 'invalid_response' | 'reference_mismatch' | 'contradiction';
+export type MentorReply =
+  | { outcome: 'answer'; explanation: string; referenceRevisionId: string; answerIndex: Choice; source: 'mentor' | 'approved'; fallbackReason?: MentorFallback }
+  | { outcome: 'clarification'; explanation: string; referenceRevisionId: string; answerIndex: null; source: 'mentor' };
 export type Answers = Partial<Record<string, Choice>>;
+export type AnswerVersions = Partial<Record<string, string>>;
+export type AnswerOperation = { id: string; questionId: string; choice: Choice; expectedVersion: string | null };
+export type AnswerOutcome = 'accepted' | 'stale' | 'late' | 'closed';
+export type UnscoredChoice = { choice: Choice; reason: Exclude<AnswerOutcome, 'accepted'> };
+export type MockReplay = {
+  operations: AnswerOperation[];
+  unscored: Partial<Record<string, UnscoredChoice>>;
+  submitRequested?: true;
+};
 export type Question = {
   id: string;
   topic: TopicId;
@@ -14,35 +31,41 @@ export type Question = {
   options: [string, string, string, string];
 };
 export type AnswerKey = Question & { correct: Choice; explanation: string };
-export type AttemptSource = { kind: 'practice'; topic: TopicId } | { kind: 'mock'; mockId: string };
+export type AttemptKind = 'practice' | 'mock';
+export type AttemptSource = { kind: 'practice'; topic: TopicId } | { kind: 'mock'; mockId: string } | { kind: 'retry'; attemptId: string };
 export type MockSummary = { id: string; title: string; minutes: number; questionCount: number };
 export type Catalog = {
   topics: Record<TopicId, number>;
   mocks: MockSummary[];
   activeAttemptId: string | null;
+  activeAttemptKind?: AttemptKind | null;
 };
 export type Attempt = {
   id: string;
   title: string;
-  kind: AttemptSource['kind'];
+  kind: AttemptKind;
   questions: Question[];
   answers: Answers;
   deadline: number | null;
   serverTime: number;
   completedAt: number | null;
+  mockRevisionId?: string | null;
+  answerVersions?: AnswerVersions;
 };
+export type AnswerReceipt = { attempt: Attempt; outcome: AnswerOutcome };
 export type ReviewedQuestion = AnswerKey & { selected: Choice | null };
+type TopicScore = { total: number; answered?: number; correct: number };
 export type Result = {
   id: string;
   title: string;
-  kind: AttemptSource['kind'];
+  kind: AttemptKind;
   completedAt: number;
   total: number;
   correct: number;
   unanswered: number;
-  byTopic: Partial<Record<TopicId, { total: number; correct: number }>>;
+  byTopic: Partial<Record<TopicId, TopicScore>>;
 };
-export type Review = Result & { mistakes: ReviewedQuestion[] };
+export type Review = Result & { mistakes: ReviewedQuestion[]; questions?: ReviewedQuestion[] };
 
 export function isTopic(value: unknown): value is TopicId {
   return topics.some((topic) => topic.id === value);
@@ -52,8 +75,21 @@ export function isChoice(value: unknown): value is Choice {
   return value === 0 || value === 1 || value === 2 || value === 3;
 }
 
-export function toQuestion({ id, topic, prompt, options }: AnswerKey): Question {
+export function toQuestion({ id, topic, prompt, options }: Question): Question {
   return { id, topic, prompt, options };
+}
+
+export function isRecoveryCode(value: string) {
+  return /^\d{6,10}$/.test(value);
+}
+
+export function isNewPassword(value: string) {
+  const characters = [...value];
+  const bytes = characters.reduce((length, character) => {
+    const code = character.codePointAt(0)!;
+    return length + (code < 128 ? 1 : code < 2048 ? 2 : code < 65536 ? 3 : 4);
+  }, 0);
+  return characters.length >= 8 && bytes <= 72;
 }
 
 export function secondsRemaining(deadline: number, now: number): number {
@@ -62,46 +98,70 @@ export function secondsRemaining(deadline: number, now: number): number {
 
 export function gradeAttempt(questions: AnswerKey[], answers: Answers) {
   const mistakes: ReviewedQuestion[] = [];
-  const byTopic: Result['byTopic'] = {};
+  const reviewed: ReviewedQuestion[] = [];
+  const byTopic: Partial<Record<TopicId, Required<TopicScore>>> = {};
   let correct = 0;
   let unanswered = 0;
 
   for (const question of questions) {
-    const selected = answers[question.id] ?? null;
-    const topic = byTopic[question.topic] ??= { total: 0, correct: 0 };
+    const answer = answers[question.id];
+    const selected = isChoice(answer) ? answer : null;
+    const item = { ...question, selected };
+    reviewed.push(item);
+    const topic = byTopic[question.topic] ??= { total: 0, answered: 0, correct: 0 };
     topic.total++;
+    if (selected !== null) topic.answered++;
     if (selected === question.correct) {
       correct++;
       topic.correct++;
     } else {
       if (selected === null) unanswered++;
-      mistakes.push({ ...question, selected });
+      mistakes.push(item);
     }
   }
 
-  return { total: questions.length, correct, unanswered, byTopic, mistakes };
+  return { total: questions.length, correct, unanswered, byTopic, mistakes, questions: reviewed };
 }
 
-export function summarizeProgress(results: Result[]) {
-  const byTopic: Result['byTopic'] = {};
+export function summarizeProgress(results: (Result | Review)[]) {
+  const byTopic: Partial<Record<TopicId, Required<TopicScore>>> = {};
   let total = 0;
+  let answered = 0;
   let correct = 0;
 
   for (const result of results) {
     total += result.total;
+    answered += result.total - result.unanswered;
     correct += result.correct;
     for (const { id } of topics) {
       const counts = result.byTopic[id];
       if (!counts) continue;
-      const combined = byTopic[id] ??= { total: 0, correct: 0 };
+      const combined = byTopic[id] ??= { total: 0, answered: 0, correct: 0 };
       combined.total += counts.total;
+      // Earlier SQLite reviews have omissions in their mistake list rather than topic counts.
+      const omissions = 'mistakes' in result
+        ? result.mistakes.filter((item) => item.topic === id && item.selected === null).length
+        : 0;
+      combined.answered += counts.answered ?? counts.total - omissions;
       combined.correct += counts.correct;
     }
   }
 
-  return { attempts: results.length, total, correct, byTopic, accuracy: accuracy(correct, total) };
+  return { attempts: results.length, total, answered, correct, byTopic, accuracy: accuracy(correct, answered) };
 }
 
+export function weakestTopic(catalog: Catalog['topics'], byTopic: ReturnType<typeof summarizeProgress>['byTopic']) {
+  return topics
+    .filter(({ id }) => {
+      const counts = byTopic[id];
+      return catalog[id] > 0 && counts && counts.correct < counts.answered;
+    })
+    .sort((a, b) => {
+      const left = byTopic[a.id]!;
+      const right = byTopic[b.id]!;
+      return left.correct / left.answered - right.correct / right.answered || right.answered - left.answered;
+    })[0];
+}
 export function accuracy(correct: number, total: number): number {
   return total === 0 ? 0 : Math.round((correct / total) * 100);
 }

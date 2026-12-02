@@ -1,0 +1,17 @@
+{
+  "cli": { "appVersionSource": "local", "requireCommit": true },
+  "build": {
+    "staging": {
+      "distribution": "internal",
+      "environment": "preview",
+      "env": { "APP_ENV": "staging" },
+      "android": { "buildType": "apk" }
+    },
+    "production": {
+      "distribution": "store",
+      "environment": "production",
+      "env": { "APP_ENV": "production" },
+      "android": { "buildType": "app-bundle" }
+    }
+  }
+}

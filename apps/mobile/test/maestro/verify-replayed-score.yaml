@@ -1,0 +1,5 @@
+appId: com.banglamockprep.app
+name: Verify the score after offline edits replay
+---
+- assertVisible: "২ / ৩ সঠিক"
+- assertVisible: "১ উত্তর নেই"

@@ -1,0 +1,7 @@
+gradle.beforeProject { project ->
+  if (project.path == ':app') {
+    project.pluginManager.withPlugin('com.facebook.react') {
+      project.extensions.getByName('react').debuggableVariants.set([])
+    }
+  }
+}

@@ -1,6 +1,6 @@
 import { learnerId } from '../../../../../lib/auth';
 import { api, HttpError, isId, requestObject } from '../../../../../lib/http';
-import { finishAttempt, getAttempt, reviewAttempt, saveAnswers } from '../../../../../lib/learner';
+import { finishAttempt, getAttempt, reviewAttempt, saveAnswers, saveMockAnswer } from '../../../../../lib/learner';
 
 type Context = { params: Promise<{ id: string }> };
 
@@ -21,7 +21,8 @@ export function GET(request: Request, route: Context) {
 export function PATCH(request: Request, route: Context) {
   return api(async () => {
     const { user, id } = await context(request, route);
-    return saveAnswers(user, id, await requestObject(request));
+    const body = await requestObject(request);
+    return 'operation' in body ? saveMockAnswer(user, id, body.operation) : saveAnswers(user, id, body);
   });
 }
 

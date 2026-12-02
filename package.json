@@ -16,6 +16,12 @@
     "lint": "eslint apps packages",
     "typecheck": "npm run typecheck --workspaces",
     "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test packages/domain/test/*.test.mjs",
+    "test:integration": "npm run test:integration -w @bangla-mock-prep/web",
+    "test:mentor:live": "npm run test:mentor:live -w @bangla-mock-prep/web",
+    "db:seed": "npm run db:seed -w @bangla-mock-prep/web",
+    "db:stage-launch": "npm run db:stage-launch -w @bangla-mock-prep/web",
+    "test:e2e": "npm run test:e2e -w @bangla-mock-prep/web",
+    "test:load:local": "node apps/web/test/load-qa.mjs",
     "build:web": "npm run build -w @bangla-mock-prep/web",
     "bundle:android": "npm run bundle:android -w @bangla-mock-prep/mobile"
   },

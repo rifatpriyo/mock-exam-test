@@ -20,6 +20,18 @@ export const auth = url && key ? createClient(url, key, {
   },
 }) : null;
 
+export function recoveryClient() {
+  if (!url || !key) return null;
+  return createClient(url, key, {
+    auth: {
+      storageKey: 'bangla-mock-prep-recovery',
+      persistSession: false,
+      autoRefreshToken: false,
+      detectSessionInUrl: false,
+    },
+  });
+}
+
 type SessionState = { session: Session | null; loading: boolean; owner: string | null; demo: boolean };
 const SessionContext = createContext<SessionState>({ session: null, loading: true, owner: null, demo: false });
 

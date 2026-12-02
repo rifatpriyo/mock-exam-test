@@ -1,0 +1,48 @@
+appId: com.banglamockprep.app
+name: Learner recovery and local session persistence
+tags:
+  - release
+---
+- launchApp:
+    clearState: true
+- tapOn: "আগের অ্যাকাউন্টে প্রবেশ করুন"
+- tapOn: "পাসওয়ার্ড ভুলে গেছেন?"
+- tapOn:
+    id: recovery-email
+- inputText: "learner@banglamock.test"
+- hideKeyboard
+- tapOn: "কোড পাঠান"
+- tapOn:
+    id: recovery-code
+- inputText: "123456"
+- hideKeyboard
+- tapOn:
+    id: recovery-password
+- inputText: "Recovered-Local-2026"
+- hideKeyboard
+- tapOn: "পাসওয়ার্ড সংরক্ষণ করুন"
+- assertVisible: "কোড যাচাই করুন। মেয়াদ শেষ হলে নতুন কোড নিন।"
+- tapOn:
+    id: recovery-code
+- eraseText: 6
+- inputText: "819204"
+- hideKeyboard
+- tapOn: "পাসওয়ার্ড সংরক্ষণ করুন"
+- assertVisible: "পাসওয়ার্ড বদলেছে। নতুন পাসওয়ার্ড দিয়ে প্রবেশ করুন।"
+- tapOn:
+    id: account-email
+- inputText: "learner@banglamock.test"
+- hideKeyboard
+- tapOn:
+    id: account-password
+- inputText: "Recovered-Local-2026"
+- hideKeyboard
+- tapOn: "প্রবেশ করুন"
+- extendedWaitUntil:
+    visible:
+      id: tab-index
+    timeout: 20000
+- stopApp
+- launchApp
+- tapOn: "অ্যাকাউন্ট"
+- assertVisible: "learner@banglamock.test"

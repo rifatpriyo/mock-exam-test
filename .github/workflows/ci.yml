@@ -23,3 +23,7 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build:web
+      - name: Run database integration and mentor fixture regressions
+        run: npm run test:integration
+      - run: npm exec -w @bangla-mock-prep/web -- playwright install --with-deps chromium
+      - run: npm run test:e2e

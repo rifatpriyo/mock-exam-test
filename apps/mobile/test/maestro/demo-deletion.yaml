@@ -1,0 +1,43 @@
+appId: com.banglamockprep.app.local
+name: Delete a disposable account on the standalone demo APK
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "আগের অ্যাকাউন্টে প্রবেশ করুন"
+    timeout: 30000
+- tapOn: "আগের অ্যাকাউন্টে প্রবেশ করুন"
+- tapOn:
+    id: account-email
+- inputText: "other-learner@banglamock.test"
+- hideKeyboard
+- tapOn:
+    id: account-password
+- inputText: "BanglaMock-Local-2026"
+- hideKeyboard
+- tapOn: "প্রবেশ করুন"
+- extendedWaitUntil:
+    visible: "অ্যাকাউন্ট"
+    timeout: 20000
+- tapOn: "অ্যাকাউন্ট"
+- scrollUntilVisible:
+    element: "অ্যাকাউন্ট মুছে ফেলুন"
+    direction: DOWN
+- tapOn: "অ্যাকাউন্ট মুছে ফেলুন"
+- scrollUntilVisible:
+    element:
+      id: delete-account-password
+    direction: DOWN
+- tapOn:
+    id: delete-account-password
+- inputText: "BanglaMock-Local-2026"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "স্থায়ীভাবে মুছে ফেলুন"
+    direction: DOWN
+- tapOn: "স্থায়ীভাবে মুছে ফেলুন"
+- extendedWaitUntil:
+    visible: "অ্যাকাউন্ট মুছে ফেলা হয়েছে।"
+    timeout: 20000
+- assertVisible:
+    id: account-email

@@ -1,0 +1,34 @@
+appId: com.banglamockprep.app.local
+name: Create a new learner on the standalone demo APK
+---
+- launchApp
+- extendedWaitUntil:
+    visible: "অ্যাকাউন্ট তৈরি করুন"
+    timeout: 20000
+- tapOn:
+    text: "অ্যাকাউন্ট তৈরি করুন"
+    index: 0
+- tapOn:
+    id: account-email
+- inputText: ${DEMO_SIGNUP_EMAIL}
+- hideKeyboard
+- tapOn:
+    id: account-password
+- inputText: "Throwaway-Demo-2026"
+- hideKeyboard
+- tapOn:
+    text: "অ্যাকাউন্ট তৈরি করুন"
+    below:
+      id: account-password
+- extendedWaitUntil:
+    visible:
+      id: tab-progress
+    timeout: 20000
+- tapOn:
+    id: tab-progress
+- assertVisible: "একটি অনুশীলন বা মক শেষ করলে এখানে ফলাফল দেখা যাবে।"
+- tapOn:
+    id: tab-index
+- tapOn: "অ্যাকাউন্ট"
+- tapOn: "সাইন আউট"
+- assertVisible: "আগের অ্যাকাউন্টে প্রবেশ করুন"

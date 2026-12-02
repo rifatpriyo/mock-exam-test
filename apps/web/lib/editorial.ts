@@ -1,20 +1,79 @@
 import {
   editorialTransitions, isChoice, isTopic,
-  type AnswerKey, type EditorialAction, type EditorialStatus, type MockSummary,
+  type AnswerKey, type EditorialStatus, type MockSummary,
 } from '@bangla-mock-prep/domain';
-import { database } from './db';
+import { withActor } from './db';
 import { HttpError, isId } from './http';
+import { isDifficulty, previewQuestions, type Difficulty, type QuestionDraft } from './question-csv';
+import type postgres from 'postgres';
 
-export type StaffQuestion = AnswerKey & { status: EditorialStatus };
-export type StaffMock = Pick<MockSummary, 'id' | 'title' | 'minutes'> & { questionIds: string[]; status: EditorialStatus };
+export type StaffRole = 'editor' | 'reviewer';
+type RevisionDetails = { id: string; editToken: string; reviewNote: string | null; publisher: string | null; publishedAt: string | null };
+type Stage = { status: EditorialStatus; revision: number; editable: boolean; revisable: boolean } & RevisionDetails;
+export type StaffQuestion = AnswerKey & Stage & { difficulty: Difficulty };
+export type StaffMock = Pick<MockSummary, 'id' | 'title' | 'minutes'> & Stage & { questionIds: string[] };
+export const questionPageSize = 12;
+type QuestionFilters = { search: string; topic: string; status: string; page: number };
+type SelectableQuestion = Pick<StaffQuestion, 'id' | 'topic' | 'prompt' | 'options' | 'revision' | 'status'>;
 
-export async function editorialContent() {
-  const sql = database();
-  const [questions, mocks] = await Promise.all([
-    sql<StaffQuestion[]>`select id, topic, prompt, options, correct, explanation, status from prep.questions order by updated_at desc`,
-    sql<StaffMock[]>`select id, title, minutes, question_ids as "questionIds", status from prep.mocks order by updated_at desc`,
-  ]);
-  return { questions, mocks };
+export async function currentStaffRole(userId: string) {
+  return withActor(userId, async (tx) => {
+    const [result] = await tx<{ role: StaffRole | null }[]>`select prep.staff_role() as role`;
+    return result.role;
+  });
+}
+
+export async function editorialContent(userId: string, { search, topic, status, page }: QuestionFilters) {
+  return withActor(userId, async (tx) => {
+    const [bank] = await tx<{ questions: StaffQuestion[]; total: number; page: number }[]>`
+      with matched as materialized (
+        select q.*, d.difficulty, d.edit_token as "editToken", d.review_note as "reviewNote",
+          d.publisher, d.published_at::text as "publishedAt", d.updated_at
+        from prep.staff_questions() q
+        join prep.staff_revision_details() d on d.kind = 'question' and d.id = q.id
+        join public.topics t on t.id = q.topic
+        where (${topic} = '' or q.topic = ${topic}) and (${status} = '' or q.status = ${status})
+          and strpos(lower(concat_ws(' ', q.prompt, q.topic, t.name, q.status, d.difficulty,
+            case q.status when 'draft' then 'খসড়া' when 'in_review' then 'যাচাই চলছে'
+              when 'reviewed' then 'যাচাই হয়েছে' else 'প্রকাশিত' end,
+            case d.difficulty when 'easy' then 'সহজ' when 'medium' then 'মাঝারি' else 'কঠিন' end
+          )), lower(${search})) > 0
+      ), counts as (select count(*)::int as total from matched),
+      bounds as (select total, least(${page}::int, greatest(1, ceil(total::numeric / ${questionPageSize})::int)) as page from counts)
+      select total, page, coalesce((
+        select jsonb_agg(to_jsonb(r) - 'updated_at' order by r.updated_at desc, r.id)
+        from (select * from matched order by updated_at desc, id
+          limit ${questionPageSize} offset ((bounds.page - 1) * ${questionPageSize})) r
+      ), '[]'::jsonb) as questions from bounds
+    `;
+    const selectable = await tx<SelectableQuestion[]>`
+      select id, topic, prompt, options, revision, status from prep.staff_questions()
+    `;
+    const mocks = await tx<StaffMock[]>`
+      select m.id, title, minutes, question_ids as "questionIds", status, revision, editable, revisable,
+        d.edit_token as "editToken", d.review_note as "reviewNote", d.publisher,
+        d.published_at::text as "publishedAt"
+      from prep.staff_mocks() m join prep.staff_revision_details() d on d.kind = 'mock' and d.id = m.id
+      order by d.updated_at desc, m.id
+    `;
+    const topics = await tx<{ id: string; name: string }[]>`select id, name from public.topics order by sort_order`;
+    return { ...bank, selectable, mocks, topics };
+  });
+}
+
+function revisionToken(form: FormData, id: string | null) {
+  if (!id) return null;
+  const token = form.get('editToken');
+  if (!isId(token)) throw new HttpError(409, 'সংস্করণটি আবার খুলে চেষ্টা করুন।');
+  return token;
+}
+
+export async function writeQuestion(tx: postgres.TransactionSql, draft: QuestionDraft, id: string | null = null, token: string | null = null) {
+  const [saved] = await tx<{ id: string }[]>`
+    select prep.write_question(${id}, ${token}, ${draft.topic}, ${draft.prompt},
+      ${tx.array(draft.options)}, ${draft.correct}::smallint, ${draft.explanation}, ${draft.difficulty}) as id
+  `;
+  return saved.id;
 }
 
 function field(form: FormData, key: string, max: number) {
@@ -25,37 +84,32 @@ function field(form: FormData, key: string, max: number) {
   return raw.trim();
 }
 
-export async function saveQuestion(userId: string, form: FormData) {
-  const sql = database();
+function revisionId(form: FormData) {
   const id = form.get('id');
+  if (id === null) return null;
+  if (!isId(id)) throw new HttpError(400, 'সংস্করণটি পাওয়া যায়নি।');
+  return id;
+}
+
+export async function saveQuestion(userId: string, form: FormData) {
+  const id = revisionId(form);
   const topic = form.get('topic');
   const correctValue = form.get('correct');
   const correct = typeof correctValue === 'string' && /^[0-3]$/.test(correctValue) ? Number(correctValue) : null;
   const prompt = field(form, 'prompt', 700);
   const explanation = field(form, 'explanation', 1400);
-  const options = [0, 1, 2, 3].map((index) => field(form, `option${index}`, 250));
-  if (!isTopic(topic) || !isChoice(correct) || new Set(options).size !== 4) {
+  const options: QuestionDraft['options'] = [field(form, 'option0', 250), field(form, 'option1', 250), field(form, 'option2', 250), field(form, 'option3', 250)];
+  const difficulty = form.get('difficulty');
+  if (!isTopic(topic) || !isChoice(correct) || !isDifficulty(difficulty) || new Set(options).size !== 4) {
     throw new HttpError(400, 'বিষয়, চারটি ভিন্ন উত্তর ও সঠিক উত্তর বেছে নিন।');
   }
-  if (isId(id)) {
-    const rows = await sql`
-      update prep.questions set topic = ${topic}, prompt = ${prompt}, explanation = ${explanation},
-        options = ${sql.array(options)}, correct = ${correct}, updated_by = ${userId}, updated_at = now()
-      where id = ${id} and status = 'draft' returning id
-    `;
-    if (!rows.length) throw new HttpError(409, 'শুধু খসড়া সম্পাদনা করা যায়।');
-    return;
-  }
-  if (id) throw new HttpError(400, 'প্রশ্নটি পাওয়া যায়নি।');
-  await sql`
-    insert into prep.questions (topic, prompt, options, correct, explanation, created_by, updated_by)
-    values (${topic}, ${prompt}, ${sql.array(options)}, ${correct}, ${explanation}, ${userId}, ${userId})
-  `;
+  await withActor(userId, async (tx) => {
+    await writeQuestion(tx, { topic, prompt, options, correct, explanation, difficulty }, id, revisionToken(form, id));
+  });
 }
 
 export async function saveMock(userId: string, form: FormData) {
-  const sql = database();
-  const id = form.get('id');
+  const id = revisionId(form);
   const title = field(form, 'title', 140);
   const minutes = Number(form.get('minutes'));
   const questionIds = form.getAll('questions');
@@ -63,44 +117,42 @@ export async function saveMock(userId: string, form: FormData) {
       questionIds.length > 100 || !questionIds.every(isId) || new Set(questionIds).size !== questionIds.length) {
     throw new HttpError(400, '১–১৮০ মিনিট সময় এবং ১–১০০টি প্রশ্ন বেছে নিন।');
   }
-  await sql.begin(async (tx) => {
-    const [published] = await tx<{ count: number }[]>`
-      select count(*)::int as count from prep.questions
-      where id = any(${tx.array(questionIds)}::uuid[]) and status = 'published'
-    `;
-    if (published.count !== questionIds.length) throw new HttpError(400, 'প্রকাশিত প্রশ্ন বেছে নিন।');
-    if (isId(id)) {
-      const rows = await tx`
-        update prep.mocks set title = ${title}, minutes = ${minutes},
-          question_ids = ${tx.array(questionIds)}::uuid[], updated_by = ${userId}, updated_at = now()
-        where id = ${id} and status = 'draft' returning id
-      `;
-      if (!rows.length) throw new HttpError(409, 'শুধু খসড়া সম্পাদনা করা যায়।');
-      return;
-    }
-    if (id) throw new HttpError(400, 'মকটি পাওয়া যায়নি।');
-    await tx`
-      insert into prep.mocks (title, minutes, question_ids, created_by, updated_by)
-      values (${title}, ${minutes}, ${tx.array(questionIds)}::uuid[], ${userId}, ${userId})
-    `;
+  await withActor(userId, async (tx) => {
+    await tx`select prep.write_mock(${id}, ${revisionToken(form, id)}, ${title}, ${minutes}, ${tx.array(questionIds)}::uuid[])`;
   });
 }
 
-export async function moveContent(userId: string, form: FormData) {
-  const sql = database();
-  const id = form.get('id');
+function target(form: FormData) {
   const kind = form.get('kind');
+  const id = revisionId(form);
+  if (!id || (kind !== 'question' && kind !== 'mock')) throw new HttpError(400, 'সংস্করণটি পাওয়া যায়নি।');
+  return { kind, id };
+}
+
+export async function moveContent(userId: string, form: FormData) {
+  const { kind, id } = target(form);
   const action = form.get('action');
-  if (!isId(id) || (kind !== 'question' && kind !== 'mock') ||
-      typeof action !== 'string' || !Object.hasOwn(editorialTransitions, action)) {
+  if (typeof action !== 'string' || !Object.hasOwn(editorialTransitions, action)) {
     throw new HttpError(400, 'একটি বৈধ পদক্ষেপ বেছে নিন।');
   }
-  const { from, to } = editorialTransitions[action as EditorialAction];
-  const table = kind === 'question' ? 'questions' : 'mocks';
-  const rows = await sql`
-    update prep.${sql(table)} set status = ${to}, updated_by = ${userId}, updated_at = now(),
-      published_at = case when ${to} = 'published' then now() else null end
-    where id = ${id} and status = ${from} returning id
-  `;
-  if (!rows.length) throw new HttpError(409, 'অবস্থা বদলেছে। তালিকা থেকে আবার চেষ্টা করুন।');
+  const note = action === 'return' ? field(form, 'note', 1000) : null;
+  await withActor(userId, async (tx) => {
+    await tx`select prep.transition_revision(${kind}, ${id}, ${revisionToken(form, id)}, ${action}, ${note})`;
+  });
+}
+
+export async function reviseContent(userId: string, form: FormData) {
+  const { kind, id } = target(form);
+  await withActor(userId, async (tx) => {
+    await tx`select prep.create_correction(${kind}, ${id})`;
+  });
+}
+
+export async function importQuestions(userId: string, source: string) {
+  const { rows, issues } = previewQuestions(source);
+  if (issues.length) return { issues };
+  await withActor(userId, async (tx) => {
+    for (const { draft } of rows) await writeQuestion(tx, draft);
+  });
+  return { issues: [], imported: rows.length };
 }

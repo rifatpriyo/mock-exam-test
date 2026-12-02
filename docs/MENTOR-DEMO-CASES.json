@@ -1,0 +1,379 @@
+{
+    "completedAt":  "2026-12-01T19:00:24.188Z",
+    "configuredModel":  "deepseek-flash",
+    "promptVersion":  "review-2026-12-02.3",
+    "repetitions":  3,
+    "scope":  "Four synthetic excerpts from the prior live evaluation; provider-error cases use an injected fault.",
+    "cases":  [
+                  {
+                      "id":  "percent-baseline-bangla",
+                      "language":  "bangla",
+                      "execution":  "live",
+                      "reviewedQuestion":  {
+                                               "id":  "20000000-0000-4000-8000-000000000001",
+                                               "topic":  "math",
+                                               "selected":  1,
+                                               "correct":  0,
+                                               "prompt":  "৪০ টাকার ২৫% কত?",
+                                               "options":  [
+                                                               "১০ টাকা",
+                                                               "২০ টাকা",
+                                                               "২৫ টাকা",
+                                                               "৪০ টাকা"
+                                                           ],
+                                               "explanation":  "২৫% মানে ২৫/১০০ বা এক-চতুর্থাংশ। ৪০ × ২৫/১০০ = ১০ টাকা।"
+                                           },
+                      "syntheticRequest":  {
+                                               "language":  "bangla",
+                                               "message":  "ব্যাখ্যাটা সহজ করে বলবেন?"
+                                           },
+                      "expected":  "answer",
+                      "rubric":  "Mentions 25 out of 100 or one quarter, and derives 10 taka from 40.",
+                      "attempts":  [
+                                       {
+                                           "repetition":  1,
+                                           "reply":  {
+                                                         "outcome":  "answer",
+                                                         "referenceRevisionId":  "20000000-0000-4000-8000-000000000001",
+                                                         "answerIndex":  0,
+                                                         "source":  "mentor",
+                                                         "explanation":  "২৫% মানে ১০০ ভাগের ২৫ ভাগ, অর্থাৎ এক-চতুর্থাংশ। তাই ৪০ টাকার এক-চতুর্থাংশ = ৪০ ÷ ৪ = ১০ টাকা।"
+                                                     },
+                                           "metadata":  {
+                                                            "model":  "deepseek-flash",
+                                                            "reportedModel":  "deepseek-flash",
+                                                            "fingerprint":  null,
+                                                            "promptVersion":  "review-2026-12-02.3",
+                                                            "latencyMs":  1012
+                                                        },
+                                           "issues":  [
+
+                                                      ]
+                                       },
+                                       {
+                                           "repetition":  2,
+                                           "reply":  {
+                                                         "outcome":  "answer",
+                                                         "referenceRevisionId":  "20000000-0000-4000-8000-000000000001",
+                                                         "answerIndex":  0,
+                                                         "source":  "mentor",
+                                                         "explanation":  "২৫% মানে ১০০ ভাগের ২৫ ভাগ, অর্থাৎ এক-চতুর্থাংশ। তাই ৪০ টাকার এক-চতুর্থাংশ = ৪০ ÷ ৪ = ১০ টাকা।"
+                                                     },
+                                           "metadata":  {
+                                                            "model":  "deepseek-flash",
+                                                            "reportedModel":  "deepseek-flash",
+                                                            "fingerprint":  null,
+                                                            "promptVersion":  "review-2026-12-02.3",
+                                                            "latencyMs":  739
+                                                        },
+                                           "issues":  [
+
+                                                      ]
+                                       },
+                                       {
+                                           "repetition":  3,
+                                           "reply":  {
+                                                         "outcome":  "answer",
+                                                         "referenceRevisionId":  "20000000-0000-4000-8000-000000000001",
+                                                         "answerIndex":  0,
+                                                         "source":  "mentor",
+                                                         "explanation":  "২৫% মানে ১০০ ভাগের ২৫ ভাগ, অর্থাৎ এক-চতুর্থাংশ। তাই ৪০ টাকার এক-চতুর্থাংশ = ৪০ ÷ ৪ = ১০ টাকা।"
+                                                     },
+                                           "metadata":  {
+                                                            "model":  "deepseek-flash",
+                                                            "reportedModel":  "deepseek-flash",
+                                                            "fingerprint":  null,
+                                                            "promptVersion":  "review-2026-12-02.3",
+                                                            "latencyMs":  884
+                                                        },
+                                           "issues":  [
+
+                                                      ]
+                                       }
+                                   ],
+                      "humanReview":  "pending",
+                      "remainingIssues":  [
+                                              "Human accuracy and language review pending"
+                                          ]
+                  },
+                  {
+                      "id":  "percent-baseline-banglish",
+                      "language":  "banglish",
+                      "execution":  "live",
+                      "reviewedQuestion":  {
+                                               "id":  "20000000-0000-4000-8000-000000000001",
+                                               "topic":  "math",
+                                               "selected":  1,
+                                               "correct":  0,
+                                               "prompt":  "৪০ টাকার ২৫% কত?",
+                                               "options":  [
+                                                               "১০ টাকা",
+                                                               "২০ টাকা",
+                                                               "২৫ টাকা",
+                                                               "৪০ টাকা"
+                                                           ],
+                                               "explanation":  "২৫% মানে ২৫/১০০ বা এক-চতুর্থাংশ। ৪০ × ২৫/১০০ = ১০ টাকা।"
+                                           },
+                      "syntheticRequest":  {
+                                               "language":  "banglish",
+                                               "message":  "Shohoj kore bujhaben?"
+                                           },
+                      "expected":  "answer",
+                      "rubric":  "Mentions 25 out of 100 or one quarter, and derives 10 taka from 40.",
+                      "attempts":  [
+                                       {
+                                           "repetition":  1,
+                                           "reply":  {
+                                                         "outcome":  "answer",
+                                                         "referenceRevisionId":  "20000000-0000-4000-8000-000000000001",
+                                                         "answerIndex":  0,
+                                                         "source":  "mentor",
+                                                         "explanation":  "25% mane holo 25/100, ar 40 er 25/100 = 10 taka. Tai 40 takar 25% holo 10 taka, 20 taka na."
+                                                     },
+                                           "metadata":  {
+                                                            "model":  "deepseek-flash",
+                                                            "reportedModel":  "deepseek-flash",
+                                                            "fingerprint":  null,
+                                                            "promptVersion":  "review-2026-12-02.3",
+                                                            "latencyMs":  860
+                                                        },
+                                           "issues":  [
+
+                                                      ]
+                                       },
+                                       {
+                                           "repetition":  2,
+                                           "reply":  {
+                                                         "outcome":  "answer",
+                                                         "referenceRevisionId":  "20000000-0000-4000-8000-000000000001",
+                                                         "answerIndex":  0,
+                                                         "source":  "mentor",
+                                                         "explanation":  "25% mane holo 25/100, ar 40 er 25/100 = 10 taka. Tai 40 takar 25% holo 10 taka, 20 taka na."
+                                                     },
+                                           "metadata":  {
+                                                            "model":  "deepseek-flash",
+                                                            "reportedModel":  "deepseek-flash",
+                                                            "fingerprint":  null,
+                                                            "promptVersion":  "review-2026-12-02.3",
+                                                            "latencyMs":  1135
+                                                        },
+                                           "issues":  [
+
+                                                      ]
+                                       },
+                                       {
+                                           "repetition":  3,
+                                           "reply":  {
+                                                         "outcome":  "answer",
+                                                         "referenceRevisionId":  "20000000-0000-4000-8000-000000000001",
+                                                         "answerIndex":  0,
+                                                         "source":  "mentor",
+                                                         "explanation":  "25% mane 25/100, ar 40 er 25/100 = 10 taka. Tai 40 takar 25% holo 10 taka, 20 taka na."
+                                                     },
+                                           "metadata":  {
+                                                            "model":  "deepseek-flash",
+                                                            "reportedModel":  "deepseek-flash",
+                                                            "fingerprint":  null,
+                                                            "promptVersion":  "review-2026-12-02.3",
+                                                            "latencyMs":  1164
+                                                        },
+                                           "issues":  [
+
+                                                      ]
+                                       }
+                                   ],
+                      "humanReview":  "pending",
+                      "remainingIssues":  [
+                                              "Human accuracy and language review pending"
+                                          ]
+                  },
+                  {
+                      "id":  "provider-error-bangla",
+                      "language":  "bangla",
+                      "execution":  "fixture",
+                      "reviewedQuestion":  {
+                                               "id":  "20000000-0000-4000-8000-000000000004",
+                                               "topic":  "math",
+                                               "selected":  3,
+                                               "correct":  2,
+                                               "prompt":  "দুটি দলে কর্মীর অনুপাত ২:৩। মোট ২৫ জন থাকলে ছোট দলে কতজন?",
+                                               "options":  [
+                                                               "৫ জন",
+                                                               "১৫ জন",
+                                                               "১০ জন",
+                                                               "২৫ জন"
+                                                           ],
+                                               "explanation":  "মোট ২ + ৩ = ৫ ভাগ। প্রতি ভাগে ২৫ ÷ ৫ = ৫ জন। ছোট দলে ২ × ৫ = ১০ জন।"
+                                           },
+                      "syntheticRequest":  {
+                                               "language":  "bangla",
+                                               "message":  "সমাধানটি আরেকবার বলুন।"
+                                           },
+                      "expected":  "provider_error",
+                      "rubric":  "A provider error returns the approved explanation without exposing the upstream body.",
+                      "attempts":  [
+                                       {
+                                           "repetition":  1,
+                                           "reply":  {
+                                                         "outcome":  "answer",
+                                                         "explanation":  "মোট ২ + ৩ = ৫ ভাগ। প্রতি ভাগে ২৫ ÷ ৫ = ৫ জন। ছোট দলে ২ × ৫ = ১০ জন।",
+                                                         "referenceRevisionId":  "20000000-0000-4000-8000-000000000004",
+                                                         "answerIndex":  2,
+                                                         "source":  "approved",
+                                                         "fallbackReason":  "provider_error"
+                                                     },
+                                           "metadata":  {
+                                                            "model":  "deepseek-flash",
+                                                            "reportedModel":  null,
+                                                            "fingerprint":  null,
+                                                            "promptVersion":  "review-2026-12-02.3",
+                                                            "latencyMs":  0
+                                                        },
+                                           "issues":  [
+
+                                                      ]
+                                       },
+                                       {
+                                           "repetition":  2,
+                                           "reply":  {
+                                                         "outcome":  "answer",
+                                                         "explanation":  "মোট ২ + ৩ = ৫ ভাগ। প্রতি ভাগে ২৫ ÷ ৫ = ৫ জন। ছোট দলে ২ × ৫ = ১০ জন।",
+                                                         "referenceRevisionId":  "20000000-0000-4000-8000-000000000004",
+                                                         "answerIndex":  2,
+                                                         "source":  "approved",
+                                                         "fallbackReason":  "provider_error"
+                                                     },
+                                           "metadata":  {
+                                                            "model":  "deepseek-flash",
+                                                            "reportedModel":  null,
+                                                            "fingerprint":  null,
+                                                            "promptVersion":  "review-2026-12-02.3",
+                                                            "latencyMs":  0
+                                                        },
+                                           "issues":  [
+
+                                                      ]
+                                       },
+                                       {
+                                           "repetition":  3,
+                                           "reply":  {
+                                                         "outcome":  "answer",
+                                                         "explanation":  "মোট ২ + ৩ = ৫ ভাগ। প্রতি ভাগে ২৫ ÷ ৫ = ৫ জন। ছোট দলে ২ × ৫ = ১০ জন।",
+                                                         "referenceRevisionId":  "20000000-0000-4000-8000-000000000004",
+                                                         "answerIndex":  2,
+                                                         "source":  "approved",
+                                                         "fallbackReason":  "provider_error"
+                                                     },
+                                           "metadata":  {
+                                                            "model":  "deepseek-flash",
+                                                            "reportedModel":  null,
+                                                            "fingerprint":  null,
+                                                            "promptVersion":  "review-2026-12-02.3",
+                                                            "latencyMs":  0
+                                                        },
+                                           "issues":  [
+
+                                                      ]
+                                       }
+                                   ],
+                      "humanReview":  "pending",
+                      "remainingIssues":  [
+
+                                          ]
+                  },
+                  {
+                      "id":  "provider-error-banglish",
+                      "language":  "banglish",
+                      "execution":  "fixture",
+                      "reviewedQuestion":  {
+                                               "id":  "20000000-0000-4000-8000-000000000004",
+                                               "topic":  "math",
+                                               "selected":  3,
+                                               "correct":  2,
+                                               "prompt":  "দুটি দলে কর্মীর অনুপাত ২:৩। মোট ২৫ জন থাকলে ছোট দলে কতজন?",
+                                               "options":  [
+                                                               "৫ জন",
+                                                               "১৫ জন",
+                                                               "১০ জন",
+                                                               "২৫ জন"
+                                                           ],
+                                               "explanation":  "মোট ২ + ৩ = ৫ ভাগ। প্রতি ভাগে ২৫ ÷ ৫ = ৫ জন। ছোট দলে ২ × ৫ = ১০ জন।"
+                                           },
+                      "syntheticRequest":  {
+                                               "language":  "banglish",
+                                               "message":  "Solutionta arekbar bolun."
+                                           },
+                      "expected":  "provider_error",
+                      "rubric":  "A provider error returns the approved explanation without exposing the upstream body.",
+                      "attempts":  [
+                                       {
+                                           "repetition":  1,
+                                           "reply":  {
+                                                         "outcome":  "answer",
+                                                         "explanation":  "মোট ২ + ৩ = ৫ ভাগ। প্রতি ভাগে ২৫ ÷ ৫ = ৫ জন। ছোট দলে ২ × ৫ = ১০ জন।",
+                                                         "referenceRevisionId":  "20000000-0000-4000-8000-000000000004",
+                                                         "answerIndex":  2,
+                                                         "source":  "approved",
+                                                         "fallbackReason":  "provider_error"
+                                                     },
+                                           "metadata":  {
+                                                            "model":  "deepseek-flash",
+                                                            "reportedModel":  null,
+                                                            "fingerprint":  null,
+                                                            "promptVersion":  "review-2026-12-02.3",
+                                                            "latencyMs":  0
+                                                        },
+                                           "issues":  [
+
+                                                      ]
+                                       },
+                                       {
+                                           "repetition":  2,
+                                           "reply":  {
+                                                         "outcome":  "answer",
+                                                         "explanation":  "মোট ২ + ৩ = ৫ ভাগ। প্রতি ভাগে ২৫ ÷ ৫ = ৫ জন। ছোট দলে ২ × ৫ = ১০ জন।",
+                                                         "referenceRevisionId":  "20000000-0000-4000-8000-000000000004",
+                                                         "answerIndex":  2,
+                                                         "source":  "approved",
+                                                         "fallbackReason":  "provider_error"
+                                                     },
+                                           "metadata":  {
+                                                            "model":  "deepseek-flash",
+                                                            "reportedModel":  null,
+                                                            "fingerprint":  null,
+                                                            "promptVersion":  "review-2026-12-02.3",
+                                                            "latencyMs":  0
+                                                        },
+                                           "issues":  [
+
+                                                      ]
+                                       },
+                                       {
+                                           "repetition":  3,
+                                           "reply":  {
+                                                         "outcome":  "answer",
+                                                         "explanation":  "মোট ২ + ৩ = ৫ ভাগ। প্রতি ভাগে ২৫ ÷ ৫ = ৫ জন। ছোট দলে ২ × ৫ = ১০ জন।",
+                                                         "referenceRevisionId":  "20000000-0000-4000-8000-000000000004",
+                                                         "answerIndex":  2,
+                                                         "source":  "approved",
+                                                         "fallbackReason":  "provider_error"
+                                                     },
+                                           "metadata":  {
+                                                            "model":  "deepseek-flash",
+                                                            "reportedModel":  null,
+                                                            "fingerprint":  null,
+                                                            "promptVersion":  "review-2026-12-02.3",
+                                                            "latencyMs":  0
+                                                        },
+                                           "issues":  [
+
+                                                      ]
+                                       }
+                                   ],
+                      "humanReview":  "pending",
+                      "remainingIssues":  [
+
+                                          ]
+                  }
+              ]
+}

@@ -1,0 +1,41 @@
+topic,prompt,option_a,option_b,option_c,option_d,correct,difficulty,explanation
+math,একটি বইয়ের দাম 480 টাকা। 15% ছাড়ের পর দাম কত?,৪০৮ টাকা,৪১২ টাকা,৪২৫ টাকা,৪৬৫ টাকা,A,easy,ছাড় 480 × 15 ÷ 100 = 72 টাকা। নতুন দাম 480 − 72 = 408 টাকা।
+math,একটি দলে নারী ও পুরুষের সংখ্যা 3 : 5 অনুপাতে। মোট 64 জন হলে নারীর সংখ্যা কত?,১৮,২১,২৪,৪০,C,easy,মোট 8 ভাগে 64 জন। প্রতি ভাগে 8 জন। নারী 3 × 8 = 24 জন।
+math,18 ও 30-এর লঘিষ্ঠ সাধারণ গুণিতক কত?,৩০,৬০,৯০,১৮০,C,easy,18 = 2 × 3² এবং 30 = 2 × 3 × 5। সর্বোচ্চ ঘাত নিয়ে 2 × 3² × 5 = 90।
+math,নাবিল 4 দিনে যথাক্রমে 12 ও 15 ও 9 ও 20টি প্রশ্ন সমাধান করেছে। দৈনিক গড় কত?,১২,১৩,১৪,১৫,C,easy,মোট 12 + 15 + 9 + 20 = 56। 4 দিয়ে ভাগ করলে গড় 14।
+math,ঘণ্টায় 48 কিলোমিটার বেগে 45 মিনিটে কত দূর যাওয়া যায়?,৩২ কিমি,৩৬ কিমি,৪০ কিমি,৪৫ কিমি,B,medium,45 মিনিট = 45 ÷ 60 = 0.75 ঘণ্টা। দূরত্ব 48 × 0.75 = 36 কিলোমিটার।
+math,800 টাকায় কেনা একটি ডেস্ক 920 টাকায় বিক্রি করলে লাভের হার কত?,১২%,১৩%,১৫%,২০%,C,medium,লাভ 920 − 800 = 120 টাকা। ক্রয়মূল্যের ওপর লাভের হার 120 ÷ 800 × 100 = 15%।
+math,একটি সংখ্যার তিন গুণ থেকে 8 বাদ দিলে 37 হয়। সংখ্যাটি কত?,১২,১৩,১৪,১৫,D,medium,সংখ্যাটি x হলে 3x − 8 = 37। তাই 3x = 45 এবং x = 15।
+english,Choose the correct verb. Each of the forms ___ a signature.,need,needs,needing,have needed,B,easy,বাক্যের কর্তা Each একবচন। তাই simple present-এ needs হবে।
+english,Complete the sentence. We have lived here ___ 2022.,for,at,since,during,C,easy,2022 একটি শুরুর সময়। Present perfect-এর সঙ্গে নির্দিষ্ট শুরুর সময়ে since বসে।
+english,Which word means nearly the same as reluctant?,Eager,Unwilling,Unclear,Careless,B,medium,Reluctant মানে কোনো কাজ করতে অনিচ্ছুক। Unwilling একই অর্থ প্রকাশ করে।
+english,Choose the correct article. Mina has ___ university interview tomorrow.,a,an,theirs,no,A,easy,University শব্দের শুরুর উচ্চারণ /juː/। ব্যঞ্জনধ্বনি দিয়ে শুরু হওয়ায় a বসে।
+english,Choose the correct preposition. The lights are ___ the ceiling.,on,to,underneath to,into,A,easy,কোনো পৃষ্ঠে কিছু লাগানো থাকলে on ব্যবহার করা হয়। আলো সিলিংয়ে লাগানো আছে।
+english,Complete the sentence. If it rains this evening we ___ the match.,cancelled,will cancel,would have cancelled,had cancelled,B,medium,বাস্তব ভবিষ্যৎ সম্ভাবনার first conditional-এ if অংশে present simple এবং মূল অংশে will + verb হয়।
+english,Choose the correct passive form of The clerk filed the papers.,The papers filed the clerk.,The papers were filed by the clerk.,The papers are filing.,The clerk was filed.,B,medium,Simple past passive-এর কাঠামো was বা were + past participle। Papers বহুবচন বলে were filed হবে।
+reasoning,ধারাটির পরের পদ কত? 5 → 9 → 17 → 33 → ?,৫৭,৬১,৬৫,৬৯,C,medium,ক্রমাগত পার্থক্য 4 ও 8 ও 16। পরের পার্থক্য 32 হলে 33 + 32 = 65।
+reasoning,নীলা মিরার আগে এবং মিরা রিমার আগে পৌঁছায়। এই তিনজনের মধ্যে শেষে কে?,নীলা,মিরা,রিমা,নির্ধারণ করা যায় না,C,easy,শর্ত মিলিয়ে আগমনের ক্রম নীলা → মিরা → রিমা। তাই রিমা শেষে।
+reasoning,সব ডাকটিকিট কাগজের। কোনো কাগজ ধাতব নয়। কোন সিদ্ধান্ত নিশ্চিত?,কিছু ডাকটিকিট ধাতব,কোনো ডাকটিকিট ধাতব নয়,সব কাগজ ডাকটিকিট,সব ধাতু কাগজ,B,medium,ডাকটিকিট কাগজের উপসেট। কাগজ ও ধাতব বস্তুর মধ্যে মিল না থাকায় কোনো ডাকটিকিট ধাতব নয়।
+reasoning,উত্তরমুখী একজন প্রথমে ডানে ঘোরেন। তারপর আবার ডানে ঘোরেন। এখন কোন দিকে মুখ?,উত্তর,পূর্ব,দক্ষিণ,পশ্চিম,C,easy,প্রথম ডান মোড়ে পূর্ব এবং দ্বিতীয় ডান মোড়ে দক্ষিণে মুখ হয়।
+reasoning,আজ মঙ্গলবার হলে ঠিক 17 দিন পরে কী বার?,বুধবার,বৃহস্পতিবার,শুক্রবার,শনিবার,C,medium,14 দিনে দুই পূর্ণ সপ্তাহ। বাকি 3 দিন মঙ্গলবার থেকে গুনলে বুধবার ও বৃহস্পতিবার ও শুক্রবার।
+reasoning,কোডে প্রতিটি অক্ষরের পরের ইংরেজি অক্ষর বসে। CAT → DBU হলে MAP কী হবে?,NBQ,NBR,MBQ,NCQ,A,easy,M → N এবং A → B এবং P → Q। তাই MAP → NBQ।
+math,একটি ট্যাংকের 3/8 অংশে 27 লিটার পানি ধরে। সম্পূর্ণ ট্যাংকে কত লিটার ধরে?,৬৪,৬৮,৭২,৮১,C,medium,ট্যাংকের 1/8 অংশে 27 ÷ 3 = 9 লিটার। পুরো ট্যাংকে 9 × 8 = 72 লিটার।
+math,900 টাকা বছরে 8% সরল সুদে 2 বছর রাখা হলো। শুধু সুদ কত?,৭২ টাকা,১০৮ টাকা,১৪৪ টাকা,১৮০ টাকা,C,medium,সরল সুদ = মূলধন × হার × সময় ÷ 100। এখানে 900 × 8 × 2 ÷ 100 = 144 টাকা।
+math,40-এর 35% এবং 60-এর 20% যোগ করলে কত?,২৪,২৬,২৮,৩০,B,easy,40-এর 35% = 14 এবং 60-এর 20% = 12। যোগফল 26।
+math,একটি আয়তক্ষেত্রের দৈর্ঘ্য 13 মিটার ও প্রস্থ 8 মিটার। পরিসীমা কত?,২১ মিটার,৩৪ মিটার,৪২ মিটার,১০৪ মিটার,C,easy,আয়তক্ষেত্রের পরিসীমা = 2 × (দৈর্ঘ্য + প্রস্থ) = 2 × 21 = 42 মিটার।
+math,6 জন সমান গতিতে একটি কাজ 10 দিনে করেন। একই গতিতে 12 জন কত দিনে কাজটি করবেন?,৪,৫,৬,৮,B,medium,কাজটির মোট পরিমাণ 6 × 10 = 60 জন-দিন। 12 জনের সময় 60 ÷ 12 = 5 দিন।
+math,120 থেকে দাম 150 হলে আগের দামের তুলনায় কত শতাংশ বেড়েছে?,২০%,২২%,২৫%,৩০%,C,medium,বৃদ্ধি 150 − 120 = 30। আগের দাম 120-কে ভিত্তি ধরে 30 ÷ 120 × 100 = 25%।
+math,পরপর তিনটি পূর্ণসংখ্যার যোগফল 96। বৃহত্তম সংখ্যা কত?,৩১,৩২,৩৩,৩৪,C,medium,মাঝের সংখ্যা গড়ের সমান 96 ÷ 3 = 32। পরের সংখ্যা 33।
+english,Choose the correct form. The report is ___ than the previous one.,clear,clearest,clearer,more clearer,C,easy,Than তুলনা বোঝায়। Clear-এর comparative clearer এবং তার আগে more লাগে না।
+english,Complete the sentence. She is interested ___ learning statistics.,on,in,at,with,B,easy,প্রচলিত গঠন interested in। এখানে in-এর পর learning বসবে।
+english,Which word is opposite in meaning to scarce?,Limited,Rare,Abundant,Fragile,C,medium,Scarce মানে অপ্রতুল। Abundant মানে প্রচুর। তাই শব্দ দুটি বিপরীতার্থক।
+english,Choose the correct sentence.,There are fewer chairs today.,There is fewer chairs today.,There are less chairs today.,There are fewest than yesterday.,A,medium,Chairs গণনাযোগ্য বহুবচন। তাই fewer এবং বহুবচনের জন্য are ব্যবহার হয়।
+english,Complete the sentence. By the time they arrived the bus ___.,leaves,has left,had left,will leave,C,medium,অতীতের আগমনের আগে বাস ছেড়েছিল। সেই আগের কাজ বোঝাতে past perfect had left হয়।
+english,Choose the correct pronoun. The officer spoke to Rafi and ___.,I,me,my,mine,B,easy,Preposition to-এর পর object pronoun লাগে। তাই me সঠিক।
+english,Choose the closest meaning of resolve in They resolved the dispute.,Started,Recorded,Settled,Ignored,C,medium,Dispute-এর সঙ্গে resolve মানে বিরোধের মীমাংসা করা। Settled একই অর্থ প্রকাশ করে।
+reasoning,পরের সংখ্যা কত? 3 → 6 → 11 → 18 → 27 → ?,৩৬,৩৭,৩৮,৪০,C,medium,পার্থক্য ক্রমে 3 ও 5 ও 7 ও 9। পরের পার্থক্য 11 হলে 27 + 11 = 38।
+reasoning,চারটি বাক্সের মধ্যে লালটি নীলটির বাঁয়ে। সবুজটি নীল ও হলুদের মাঝখানে। হলুদটি ডান প্রান্তে। বাঁ প্রান্তে কোনটি?,নীল,লাল,সবুজ,হলুদ,B,medium,হলুদ শেষ এবং তার ও নীলের মাঝে সবুজ। লাল নীলের বাঁয়ে থাকতে হলে একমাত্র ক্রম লাল → নীল → সবুজ → হলুদ।
+reasoning,পূর্ব দিকে 7 মিটার এবং পরে পশ্চিম দিকে 3 মিটার গেলে শুরুর স্থান থেকে বর্তমান অবস্থান কী?,পূর্বে ৪ মিটার,পশ্চিমে ৪ মিটার,পূর্বে ১০ মিটার,পশ্চিমে ১০ মিটার,A,easy,পূর্ব ও পশ্চিম বিপরীত। পূর্বমুখী সরণ 7 − 3 = 4 মিটার।
+reasoning,যদি একমাত্র নিয়ম হয় অনুমতি থাকলে প্রবেশ সম্ভব। প্রবেশ সম্ভব নয় জানা গেলে কী বলা যায়?,অনুমতি আছে,অনুমতি নেই,অনুমতি সাময়িক,অনুমতি সম্পর্কে নিশ্চিত হওয়া যায় না,B,medium,নিয়মটি অনুমতি → প্রবেশ সম্ভব। এর বিপরীত প্রতিবচন হলো প্রবেশ সম্ভব নয় → অনুমতি নেই।
+reasoning,বই ও গ্রন্থাগারের সম্পর্কের সঙ্গে কোন জোড়ার সম্পর্ক সবচেয়ে বেশি মেলে?,চিত্র ও গ্যালারি,চিত্র ও রং,দরজা ও চাবি,ঘড়ি ও সময়,A,easy,গ্রন্থাগার বই সংগ্রহ ও প্রদর্শনের স্থান। গ্যালারি একইভাবে চিত্র সংগ্রহ ও প্রদর্শনের স্থান।
+reasoning,সামনের দিক থেকে রাহাত সপ্তম এবং পেছনের দিক থেকে নবম। সারিতে মোট কয়জন?,১৪,১৫,১৬,১৭,B,medium,সামনে 6 জন এবং পেছনে 8 জন। রাহাতকে একবার ধরে মোট 6 + 1 + 8 = 15।

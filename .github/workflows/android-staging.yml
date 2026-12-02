@@ -1,0 +1,60 @@
+name: Android staging APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    environment: staging
+    timeout-minutes: 90
+    env:
+      EAS_PROJECT_ID: ${{ vars.EAS_PROJECT_ID }}
+      EAS_PROJECT_OWNER: ${{ vars.EAS_PROJECT_OWNER }}
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - name: Check staging with the APK's Expo environment
+        working-directory: apps/mobile
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+          PREP_STAGING_LEARNER_EMAIL: ${{ secrets.PREP_STAGING_LEARNER_EMAIL }}
+          PREP_STAGING_LEARNER_PASSWORD: ${{ secrets.PREP_STAGING_LEARNER_PASSWORD }}
+          PREP_STAGING_MOCK_TITLE: ${{ vars.PREP_STAGING_MOCK_TITLE }}
+          PREP_STAGING_TOPIC: ${{ vars.PREP_STAGING_TOPIC || 'math' }}
+          PREP_PRODUCTION_API_URL: ${{ vars.PREP_PRODUCTION_API_URL }}
+          PREP_PRODUCTION_SUPABASE_URL: ${{ vars.PREP_PRODUCTION_SUPABASE_URL }}
+        run: >-
+          npx --yes eas-cli@27.11.0 env:exec preview --non-interactive
+          'node ../web/test/verify-staging.mjs --from-expo'
+      - name: Build and download signed APK
+        working-directory: apps/mobile
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          npx --yes eas-cli@27.11.0 build --platform android --profile staging --freeze-credentials --non-interactive --wait --json > "$RUNNER_TEMP/eas-build.json"
+          build_id=$(jq -er '.[0] | select(.status == "FINISHED") | .id' "$RUNNER_TEMP/eas-build.json")
+          apk_url=$(jq -er '.[0] | .artifacts.applicationArchiveUrl // .artifacts.buildUrl' "$RUNNER_TEMP/eas-build.json")
+          mkdir -p "$RUNNER_TEMP/staging-apk"
+          cd "$RUNNER_TEMP/staging-apk"
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --retry 3 --max-time 300 --output bangla-mock-prep-staging.apk "$apk_url"
+          unzip -tq bangla-mock-prep-staging.apk
+          unzip -p bangla-mock-prep-staging.apk AndroidManifest.xml > /dev/null
+          sha256sum bangla-mock-prep-staging.apk > SHA256SUMS.txt
+          printf 'Commit `%s`\n\nEAS build `%s`\n\n```text\n%s\n```\n' "$GITHUB_SHA" "$build_id" "$(cat SHA256SUMS.txt)" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: bangla-mock-prep-staging-${{ github.sha }}
+          path: ${{ runner.temp }}/staging-apk/
+          if-no-files-found: error

@@ -1,7 +1,9 @@
 import { openDatabaseAsync } from 'expo-sqlite';
-import type { Answers, Attempt, Review } from '@bangla-mock-prep/domain';
+import type { Answers, Attempt, MockReplay, Review } from '@bangla-mock-prep/domain';
 
 export type Draft = {
+  position?: number;
+  mockReplay?: MockReplay;
   attempt: Attempt;
   pending: Answers;
   offset: number;
@@ -14,6 +16,7 @@ async function open() {
   const db = await openDatabaseAsync('mock-prep.db');
   await db.execAsync(`
     PRAGMA journal_mode = WAL;
+    PRAGMA synchronous = FULL;
     CREATE TABLE IF NOT EXISTS attempt_cache (
       owner TEXT NOT NULL,
       id TEXT NOT NULL,
@@ -39,7 +42,7 @@ export async function cacheDraft(owner: string, draft: Draft) {
   await db.runAsync(
     `INSERT INTO attempt_cache(owner, id, payload, completed) VALUES (?, ?, ?, ?)
      ON CONFLICT(owner, id) DO UPDATE SET payload = excluded.payload, completed = excluded.completed`,
-    owner, draft.attempt.id, JSON.stringify(draft), draft.attempt.completedAt,
+    owner, draft.attempt.id, JSON.stringify(draft), draft.attempt.kind === 'mock' && !draft.review ? null : draft.attempt.completedAt,
   );
 }
 
@@ -59,6 +62,11 @@ export async function activeDraft(owner: string): Promise<Draft | null> {
   return row ? JSON.parse(row.payload) as Draft : null;
 }
 
+export async function archiveDraft(owner: string, id: string) {
+  const db = await database();
+  await db.runAsync('UPDATE attempt_cache SET completed = 0 WHERE owner = ? AND id = ? AND completed IS NULL', owner, id);
+}
+
 export async function cachedReviews(owner: string) {
   const db = await database();
   const rows = await db.getAllAsync<{ payload: string }>(
@@ -68,4 +76,9 @@ export async function cachedReviews(owner: string) {
     const { review } = JSON.parse(payload) as Draft;
     return review ? [review] : [];
   });
+}
+
+export async function clearOwnerCache(owner: string) {
+  const db = await database();
+  await db.runAsync('DELETE FROM attempt_cache WHERE owner = ?', owner);
 }
