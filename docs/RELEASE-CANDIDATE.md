@@ -9,7 +9,7 @@
 | Deliverable | Status |
 | --- | --- |
 | Local Android candidate | [Download the bundled debug APK](../.expo/release/bangla-mock-prep-demo.apk). Clean install passed on the Android 12 Pixel 3a XL API 32 emulator. |
-| EAS internal staging APK | The HTTPS staging API is online. Expo authorisation, real signup and recovery email delivery, and a clean APK install are pending. |
+| EAS internal staging APK | Submitted to Expo from `2dddb95`. Expo reported the build queued. APK installation and real signup and recovery email checks remain pending. [EAS build](https://expo.dev/accounts/rifatpriyo/projects/bangla-mock-prep/builds/66816e5e-2f16-405c-ba6d-5f394fe7a717) |
 | Production AAB | Pending staged verification and production signing access. No hosted build link was generated. |
 | Public publication | Awaiting owner approval. |
 
@@ -25,7 +25,7 @@ The local demo uses its own Android package, synthetic accounts, loopback servic
 - On December 3, Maestro passed hosted learner sign-in, answer confirmation and the 1/3 result in Expo Go 58.0.6 on the x86_64 Android 12 emulator. This run used the development app and Metro. The signed APK and physical-device checks are pending. [Android development evidence](../.expo/release/hosted-android-development.xml)
 - Confirmed a disposable learner was blocked before confirmation and could sign in after an admin-generated confirmation link redirected to the staged web page. The account deletion API removed that learner. Custom SMTP and the hosted recovery email template remain pending, so this check did not exercise email delivery.
 - The mentor fixture regression passed locally. Hosted live-model validation remains pending because Vercel's provider secret has not been approved for the staging project's Production environment.
-- The manual Android workflow verifies the Expo staging configuration, builds a signed APK and retains it with its checksum. A release reviewer can run it after the Expo project and email sender are ready. [Release operations](RELEASE-OPERATIONS.md)
+- The owned Expo project `@rifatpriyo/bangla-mock-prep` has a configured preview environment with the staging HTTPS endpoints and Supabase publishable key. The staging build uses the distinct Android package `com.banglamockprep.app.staging`, app version `0.1.0`, and build code `2`. The pinned EAS CLI submitted the build from a clean checkout of `2dddb9586108faa092bfba10f74dccc22c9481eb` after lint, types, 9 unit tests, 18 integration tests, 3 Playwright tests, the web build, and live staging preflight passed. [Release operations](RELEASE-OPERATIONS.md)
 
 ### Hosted load verification
 
