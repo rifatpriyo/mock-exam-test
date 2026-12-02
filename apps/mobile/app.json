@@ -2,6 +2,7 @@
   "expo": {
     "name": "Bangla Mock Prep",
     "slug": "bangla-mock-prep",
+    "owner": "rifatpriyo",
     "version": "0.1.0",
     "scheme": "banglamockprep",
     "platforms": ["android"],
@@ -14,6 +15,7 @@
       "adaptiveIcon": { "foregroundImage": "./assets/adaptive-icon.png", "backgroundColor": "#145548" }
     },
     "plugins": ["expo-router", "expo-sqlite", "expo-font", "expo-secure-store",
-      ["expo-splash-screen", { "image": "./assets/splash.png", "imageWidth": 144, "backgroundColor": "#F8F3E9" }]]
+      ["expo-splash-screen", { "image": "./assets/splash.png", "imageWidth": 144, "backgroundColor": "#F8F3E9" }]],
+    "extra": { "eas": { "projectId": "6643ce80-8737-4706-89d8-b4a7d5d21c8b" } }
   }
 }

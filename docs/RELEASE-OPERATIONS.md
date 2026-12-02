@@ -27,6 +27,8 @@ For the hosted staging API, use the Supabase transaction pooler from the project
 
 ### GitHub APK workflow
 
+The mobile manifest links to the owned Expo project `@rifatpriyo/bangla-mock-prep`. Its `preview` environment holds the HTTPS staging origins and Supabase publishable key. [Expo project](https://expo.dev/accounts/rifatpriyo/projects/bangla-mock-prep)
+
 Set the GitHub `staging` environment variables `EAS_PROJECT_ID`, `EAS_PROJECT_OWNER`, `PREP_STAGING_MOCK_TITLE`, and optionally `PREP_STAGING_TOPIC` (defaults to `math`). Enter `EXPO_TOKEN`, `PREP_STAGING_LEARNER_EMAIL`, and `PREP_STAGING_LEARNER_PASSWORD` as environment secrets. Set `PREP_PRODUCTION_API_URL` and `PREP_PRODUCTION_SUPABASE_URL` for the isolation check when those origins are assigned. Initialize the staging Android signing credentials in the owned Expo project before dispatching. Keep internal build access restricted during QA. [Expo CI builds](https://docs.expo.dev/build/building-on-ci/) · [Internal build access](https://docs.expo.dev/build/internal-distribution/)
 
 The workflow uses the Expo `preview` environment for the API, site, Supabase origin, and publishable key during both the smoke check and the build. It uploads `bangla-mock-prep-staging.apk` and `SHA256SUMS.txt` to the workflow run and records the commit and EAS build ID. After the clean-device QA passes, attach that same APK and checksum to a draft GitHub release for owner review.
