@@ -8,6 +8,10 @@
 
 Set `APP_ENV` on the web service and each build profile. For each hosted environment set server-only `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `DATABASE_URL`, `SITE_URL`, and `SUPPORT_EMAIL`. Use the restricted `prep_runtime` database login and separate provisioner credentials. Set the Android `EXPO_PUBLIC_API_URL`, `EXPO_PUBLIC_SITE_URL`, `EXPO_PUBLIC_SUPABASE_URL`, and `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` to that same environment. Set `EAS_PROJECT_OWNER` and `EAS_PROJECT_ID` with values from the owned Expo project. Provide them to the local EAS CLI and to the profile environment. Keep database URLs, Supabase secret keys, DeepSeek credentials and signing materials out of mobile variables, tracked files, and build logs.
 
+## Vercel web project
+
+Set the Root Directory to `apps/web`, use the Next.js framework preset, and enable **Include source files outside of the Root Directory in the Build Step** for `packages/domain` and the root npm lockfile. The web manifest selects Node.js 22. The checked-in `apps/web/vercel.json` install command uses `npm ci` with build-time dependencies, including the workspace's pinned TypeScript. Let Vercel use `npm run build` in `apps/web`. [Vercel monorepo settings](https://vercel.com/docs/monorepos) · [Node.js versions](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions)
+
 ## Stage a candidate
 
 1. Record the reviewed Git SHA. In the authorized staging project, back up first, inspect the pending migration SQL in order, verify the linked project reference, and preview the plan with `supabase db push --dry-run`. Apply reviewed migrations with `supabase db push`. Capture `supabase migration list` output. The latest repository migration is `20261201182255_mentor_metrics.sql`.

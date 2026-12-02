@@ -2,6 +2,7 @@
   "name": "@bangla-mock-prep/web",
   "version": "0.1.0",
   "private": true,
+  "engines": { "node": ">=22.13.0 <23" },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -37,6 +38,7 @@
     "@types/node": "22.19.7",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
-    "embedded-postgres": "17.12.0-beta.19"
+    "embedded-postgres": "17.12.0-beta.19",
+    "typescript": "5.9.3"
   }
 }
