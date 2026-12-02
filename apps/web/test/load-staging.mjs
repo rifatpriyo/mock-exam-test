@@ -35,11 +35,11 @@ try {
       const created = await admin.createUser({ email, password, email_confirm: true });
       if (created.error || !created.data.user) throw new Error('create:' + (created.error?.code ?? created.error?.status ?? 'unknown'));
       users.push(created.data.user.id);
-      for (let retry = 0; retry < 3; retry++) {
+      for (let retry = 0; retry < 5; retry++) {
         const { data, error } = await subject().signInWithPassword({ email, password });
         if (data.session) return data.session.access_token;
         if (error?.status !== 429) throw new Error('login:' + (error?.code ?? error?.status ?? 'unknown'));
-        await setTimeout(3000 * (retry + 1));
+        await setTimeout(15000 * (retry + 1));
       }
       throw new Error('login:rate-limited');
     })()));
