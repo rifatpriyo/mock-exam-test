@@ -9,7 +9,7 @@
 | Deliverable | Status |
 | --- | --- |
 | Local Android candidate | [Download the bundled debug APK](../.expo/release/bangla-mock-prep-demo.apk). Clean install passed on the Android 12 Pixel 3a XL API 32 emulator. |
-| EAS internal staging APK | The Priyo staging database is ready. The HTTPS API deployment, signup email verification, Expo signing and clean APK install are pending. |
+| EAS internal staging APK | The HTTPS staging API is online. Expo authorisation, real signup and recovery email delivery, and a clean APK install are pending. |
 | Production AAB | Pending staged verification and production signing access. No hosted build link was generated. |
 | Public publication | Awaiting owner approval. |
 
@@ -18,8 +18,25 @@ The local demo uses its own Android package, synthetic accounts, loopback servic
 ## Hosted staging status
 
 - Created `bangla-mock-prep-staging` under Priyo in Mumbai. Applied seven migrations to the empty PostgreSQL 17 staging database and verified that the recorded versions match the repository files, through `20261201182255`.
-- Confirmed RLS on all 14 application tables, four seeded topics, and no `prep_private` schema access for `anon` or `authenticated`. The database still needs a provisioned runtime login, synthetic staging accounts and a published synthetic mock.
-- Added a manual GitHub Actions workflow to verify the Expo staging settings, build the signed APK, and retain it with its checksum. The workflow needs the HTTPS API, a configured mail sender, and the owned Expo project before it can run. [Release operations](RELEASE-OPERATIONS.md)
+- Confirmed RLS on all 14 application tables, four seeded topics, and no `prep_private` schema access for `anon` or `authenticated`. The Vercel API uses the restricted runtime role and verified database TLS.
+- Web commit `2d0173c32310870f6f7665e0fd3ff2c534d7e524` is deployed with `APP_ENV=staging` on the owner-confirmed public origin. [Staging health](https://mock-exam-test.vercel.app/api/health)
+- Provisioned two synthetic learners, an editor and a reviewer. Published a synthetic three-question math mock through the editorial database operations. The 40 launch questions and both 20-question mocks are in the review queue. Only the synthetic mock is learner-visible.
+- Ran `node apps/web/test/verify-staging.mjs` against the Vercel origin. Hosted learner sign-in, catalog, published question payloads and public pages passed. A timed mock scored 1/3, duplicate submission returned the same result, and a second account received HTTP 404 for the attempt. [Hosted smoke evidence](../.expo/release/hosted-staging-check.json)
+- Confirmed a disposable learner was blocked before confirmation and could sign in after an admin-generated confirmation link redirected to the staged web page. The account deletion API removed that learner. Custom SMTP and the hosted recovery email template remain pending, so this check did not exercise email delivery.
+- The manual Android workflow verifies the Expo staging configuration, builds a signed APK and retains it with its checksum. A release reviewer can run it after the Expo project and email sender are ready. [Release operations](RELEASE-OPERATIONS.md)
+
+### Hosted load verification
+
+The December 2 runs used commit `2d0173c`, the Vercel staging origin, PostgreSQL 17 in Mumbai, and 100 disposable learners. The runner drives start, two answer saves, submit, and duplicate submit per learner. It excludes account provisioning and cleanup from latency measurements. Supabase confirmed cleanup of all 100 accounts after each run.
+
+| Database connection | Requests | Errors | Overall p95 | Results |
+| --- | ---: | ---: | ---: | --- |
+| Session pooler | 157 | 128 (81.5%) | 6.17 s | 2 completed. The first runner compared serialized response key order, so its duplicate-result metric is inconclusive. |
+| Transaction pooler | 500 | 0 | 22.58 s | 100 correctly graded, 100 repeat submissions matched, 0 duplicate results. |
+
+Supabase logged 298 connection-limit errors in the first run. Attempt inserts took up to 6.83 ms, locked attempt reads up to 0.38 ms, and answer receipt inserts up to 1.26 ms. Index statistics show use of the attempt primary key, the one-open-attempt constraint and the receipt primary key. I switched the hosted API to transaction pooling and preserved per-transaction learner identity and TLS verification. The retest demonstrated correctness at 100 concurrent learners. Response times still need improvement before release.
+
+Set `PREP_STAGING_API_URL`, `PREP_STAGING_SUPABASE_URL`, `PREP_STAGING_PUBLISHABLE_KEY`, `PREP_STAGE_SECRET`, `PREP_STAGING_RELEASE_COMMIT` and `PREP_STAGING_MOCK_TITLE` in a trusted shell. Use the staging server key and published `গণিত প্রস্তুতি মক` fixture. Run `node apps/web/test/load-staging.mjs`. It writes `.expo/release/load-hosted-staging.json`. Keep the staging server key out of the repository and client builds.
 
 ## Local demo APK evidence
 

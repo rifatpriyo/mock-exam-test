@@ -14,6 +14,8 @@ Set the Root Directory to `apps/web`, use the Next.js framework preset, and enab
 
 Use the confirmed public staging origin for the Android API and Auth redirect. The Vercel project serving the staging origin still uses `APP_ENV=staging` and only staging credentials. Set `DATABASE_CA_CERT` to the provider's PEM CA for a database endpoint that uses a private trust root. The database client verifies the server certificate and hostname. [Supabase SSL configuration](https://supabase.com/docs/guides/platform/ssl-enforcement)
 
+For the hosted staging API, use the Supabase transaction pooler from the project's Connect panel with the restricted runtime login. `apps/web/vercel.json` places Vercel functions in Mumbai (`bom1`), the same region as the staging database. [Vercel function regions](https://vercel.com/docs/functions/configuring-functions/region)
+
 ## Stage a candidate
 
 1. Record the reviewed Git SHA. In the authorized staging project, back up first, inspect the pending migration SQL in order, verify the linked project reference, and preview the plan with `supabase db push --dry-run`. Apply reviewed migrations with `supabase db push`. Capture `supabase migration list` output. The latest repository migration is `20261201182255_mentor_metrics.sql`.
