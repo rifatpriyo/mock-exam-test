@@ -9,7 +9,7 @@
 | Deliverable | Status |
 | --- | --- |
 | Local Android candidate | [Download the bundled debug APK](../.expo/release/bangla-mock-prep-demo.apk). Clean install passed on the Android 12 Pixel 3a XL API 32 emulator. |
-| EAS internal staging APK | Submitted to Expo from `2dddb95`. Expo reported the build queued. APK installation and real signup and recovery email checks remain pending. [EAS build](https://expo.dev/accounts/rifatpriyo/projects/bangla-mock-prep/builds/66816e5e-2f16-405c-ba6d-5f394fe7a717) |
+| EAS internal staging APK | Finished and clean-installed from `2dddb95`. Hosted sign-in, timed-mock recovery after force-stop, and a 1/3 result passed. Signup and recovery email checks remain pending. [EAS build](https://expo.dev/accounts/rifatpriyo/projects/bangla-mock-prep/builds/66816e5e-2f16-405c-ba6d-5f394fe7a717) |
 | Production AAB | Pending staged verification and production signing access. No hosted build link was generated. |
 | Public publication | Awaiting owner approval. |
 
@@ -22,10 +22,14 @@ The local demo uses its own Android package, synthetic accounts, loopback servic
 - The Mumbai staging checks used web commit `f73763bb58a91a9d363e94e52c3377d5d871d2df` with `APP_ENV=staging`. [Staging health](https://mock-exam-test.vercel.app/api/health) · [Vercel deployment](https://vercel.com/rifat-priyos-projects/mock-exam-test/HuAuSUPdKK6HdpoEg43A62G3EiBE)
 - Provisioned two synthetic learners, an editor and a reviewer. Published a synthetic three-question math mock through the editorial database operations. The 40 launch questions and both 20-question mocks are in the review queue. Only the synthetic mock is learner-visible.
 - Ran `node apps/web/test/verify-staging.mjs` against the Vercel origin. Hosted learner sign-in, catalog, published question payloads and public pages passed. A timed mock scored 1/3, duplicate submission returned the same result, and a second account received HTTP 404 for the attempt. [Hosted smoke evidence](../.expo/release/hosted-staging-check.json)
-- On December 3, Maestro passed hosted learner sign-in, answer confirmation and the 1/3 result in Expo Go 58.0.6 on the x86_64 Android 12 emulator. This run used the development app and Metro. The signed APK and physical-device checks are pending. [Android development evidence](../.expo/release/hosted-android-development.xml)
+- On December 3, Maestro passed hosted learner sign-in, answer confirmation and the 1/3 result in Expo Go 58.0.6 on the x86_64 Android 12 emulator. This run used the development app and Metro. [Android development evidence](../.expo/release/hosted-android-development.xml)
 - Confirmed a disposable learner was blocked before confirmation and could sign in after an admin-generated confirmation link redirected to the staged web page. The account deletion API removed that learner. Custom SMTP and the hosted recovery email template remain pending, so this check did not exercise email delivery.
 - The mentor fixture regression passed locally. Hosted live-model validation remains pending because Vercel's provider secret has not been approved for the staging project's Production environment.
 - The owned Expo project `@rifatpriyo/bangla-mock-prep` has a configured preview environment with the staging HTTPS endpoints and Supabase publishable key. The staging build uses the distinct Android package `com.banglamockprep.app.staging`, app version `0.1.0`, and build code `2`. The pinned EAS CLI submitted the build from a clean checkout of `2dddb9586108faa092bfba10f74dccc22c9481eb` after lint, types, 9 unit tests, 18 integration tests, 3 Playwright tests, the web build, and live staging preflight passed. [Release operations](RELEASE-OPERATIONS.md)
+
+### Signed APK verification
+
+On December 3, `apksigner verify --verbose --print-certs` confirmed the EAS APK's v2 signature and `aapt dump badging` reported Android API 24 minimum, API 36 target, and ARM64 and x86_64 support. The APK SHA256 is `e92185e312744bdbaaa6a734e69d009f255df62e8ee0f01ef1c70f608aa36ee6`. `adb install` succeeded on a clean Pixel 3a XL Android 12 emulator. Maestro signed in to staging using the installed app, started the published mock, saw server confirmation of a saved answer, force-stopped and reopened the app, resumed the same attempt, and submitted for 1/3. The flow passed in 68 seconds without Metro. Physical-device verification and real signup and recovery email delivery remain pending. [Maestro result](../.expo/release/hosted-android-apk.xml)
 
 ### Hosted load verification
 
