@@ -1,0 +1,55 @@
+appId: com.banglamockprep.app.staging
+name: Create and recover a beta learner session without email
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "অ্যাকাউন্ট তৈরি করুন"
+    timeout: 30000
+- tapOn:
+    text: "অ্যাকাউন্ট তৈরি করুন"
+    index: 0
+- tapOn:
+    id: account-email
+- inputText: ${QA_SIGNUP_EMAIL}
+- hideKeyboard
+- tapOn:
+    id: account-password
+- inputText: ${QA_SIGNUP_PASSWORD}
+- hideKeyboard
+- tapOn:
+    text: "অ্যাকাউন্ট তৈরি করুন"
+    below:
+      id: account-password
+- extendedWaitUntil:
+    visible:
+      id: tab-progress
+    timeout: 30000
+- stopApp
+- launchApp
+- extendedWaitUntil:
+    visible:
+      id: tab-progress
+    timeout: 30000
+- tapOn:
+    id: tab-progress
+- assertVisible: "একটি অনুশীলন বা মক শেষ করলে এখানে ফলাফল দেখা যাবে।"
+- tapOn:
+    id: tab-index
+- tapOn: "অ্যাকাউন্ট"
+- tapOn: "সাইন আউট"
+- tapOn: "আগের অ্যাকাউন্টে প্রবেশ করুন"
+- assertNotVisible: "পাসওয়ার্ড ভুলে গেছেন?"
+- tapOn:
+    id: account-email
+- inputText: ${QA_SIGNUP_EMAIL}
+- hideKeyboard
+- tapOn:
+    id: account-password
+- inputText: ${QA_SIGNUP_PASSWORD}
+- hideKeyboard
+- tapOn: "প্রবেশ করুন"
+- extendedWaitUntil:
+    visible:
+      id: tab-progress
+    timeout: 30000

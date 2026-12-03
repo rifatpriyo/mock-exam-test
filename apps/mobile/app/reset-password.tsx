@@ -2,7 +2,7 @@ import { isNewPassword, isRecoveryCode } from '@bangla-mock-prep/domain';
 import { Redirect, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
-import { recoveryClient, useSession } from '../lib/session';
+import { authEmailFlowsEnabled, recoveryClient, useSession } from '../lib/session';
 import { Button, color, Copy, fonts, Screen, Status } from '../lib/ui';
 
 export default function ResetPassword() {
@@ -66,6 +66,7 @@ export default function ResetPassword() {
     }
   }
 
+  if (!authEmailFlowsEnabled) return <Redirect href="/account" />;
   if (loading) return <Screen><Status busy /></Screen>;
   if (session || demo) return <Redirect href="/account" />;
   return (

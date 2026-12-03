@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { authEmailFlowsEnabled } from '../../lib/auth';
 import { deleteAccount } from './actions';
 
 const errors: Record<string, string> = {
@@ -21,6 +22,6 @@ export default async function DeleteAccount({ searchParams }: { searchParams: Pr
         <label className="check-label"><input name="confirm" type="checkbox" value="yes" required />আমি বুঝেছি এই কাজ ফেরানো যাবে না।</label>
         <button type="submit" className="button">স্থায়ীভাবে মুছে ফেলুন</button>
       </form>}
-    <p><Link href="/staff/recovery">পাসওয়ার্ড ভুলে গেছেন?</Link> · <Link href="/privacy">গোপনীয়তা</Link> · <Link href="/support">সহায়তা</Link></p>
+    <p>{authEmailFlowsEnabled() && <><Link href="/staff/recovery">পাসওয়ার্ড ভুলে গেছেন?</Link> · </>}<Link href="/privacy">গোপনীয়তা</Link> · <Link href="/support">সহায়তা</Link></p>
   </main>;
 }

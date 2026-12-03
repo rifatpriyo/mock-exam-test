@@ -2,13 +2,14 @@
 
 import { isNewPassword, isRecoveryCode } from '@bangla-mock-prep/domain';
 import { redirect } from 'next/navigation';
-import { authConfig, transientAuthClient } from '../../../lib/auth';
+import { authConfig, authEmailFlowsEnabled, transientAuthClient } from '../../../lib/auth';
 
 function retry(): never {
   redirect('/staff/recovery?error=1');
 }
 
 export async function requestCode(form: FormData) {
+  if (!authEmailFlowsEnabled()) redirect('/staff');
   const email = form.get('email');
   if (!authConfig() || typeof email !== 'string' || !email.trim() || email.length > 254) retry();
   await transientAuthClient().auth.resetPasswordForEmail(email.trim());
@@ -16,6 +17,7 @@ export async function requestCode(form: FormData) {
 }
 
 export async function resetPassword(form: FormData) {
+  if (!authEmailFlowsEnabled()) redirect('/staff');
   const email = form.get('email');
   const token = form.get('code');
   const password = form.get('password');

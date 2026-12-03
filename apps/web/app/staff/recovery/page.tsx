@@ -1,8 +1,10 @@
 import Link from 'next/link';
-import { authConfig } from '../../../lib/auth';
+import { redirect } from 'next/navigation';
+import { authConfig, authEmailFlowsEnabled } from '../../../lib/auth';
 import { requestCode, resetPassword } from './actions';
 
 export default async function Recovery({ searchParams }: { searchParams: Promise<{ requested?: string; error?: string }> }) {
+  if (!authEmailFlowsEnabled()) redirect('/staff');
   const query = await searchParams;
   return (
     <main className="wrap login">

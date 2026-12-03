@@ -5,7 +5,7 @@ import Constants from 'expo-constants';
 import { isNewPassword } from '@bangla-mock-prep/domain';
 import { deleteAccount, getProfile, saveProfile } from '../lib/learner';
 import { clearOwnerCache } from '../lib/store';
-import { auth, useSession } from '../lib/session';
+import { auth, authEmailFlowsEnabled, useSession } from '../lib/session';
 import { Button, color, Copy, fonts, message, Screen, Status, useFocusData } from '../lib/ui';
 
 function ProfileEditor() {
@@ -68,17 +68,21 @@ export default function Account() {
       const site = process.env.EXPO_PUBLIC_SITE_URL;
       const { data, error } = signingUp ? await auth.auth.signUp({
         ...credentials,
-        options: site ? { emailRedirectTo: `${site.replace(/\/$/, '')}/auth/confirmed` } : undefined,
+        options: authEmailFlowsEnabled && site ? { emailRedirectTo: `${site.replace(/\/$/, '')}/auth/confirmed` } : undefined,
       }) : await auth.auth.signInWithPassword(credentials);
       if (error) {
-        setStatus(error.code === 'email_not_confirmed' ? 'ইমেইলের লিংকে চাপ দিয়ে অ্যাকাউন্ট নিশ্চিত করুন।' : 'ইমেইল ও পাসওয়ার্ড যাচাই করে আবার চেষ্টা করুন।');
+        setStatus(authEmailFlowsEnabled && error.code === 'email_not_confirmed'
+          ? 'ইমেইলের লিংকে চাপ দিয়ে অ্যাকাউন্ট নিশ্চিত করুন।'
+          : 'ইমেইল ও পাসওয়ার্ড যাচাই করে আবার চেষ্টা করুন।');
       } else if (data.session) {
         if (mode === 'reauth' && router.canGoBack()) router.back();
         else router.dismissTo('/');
       } else {
         setSigningUp(false);
         setPassword('');
-        setStatus('ইমেইলে পাঠানো লিংক দিয়ে অ্যাকাউন্ট নিশ্চিত করুন। তারপর এখানে প্রবেশ করুন।');
+        setStatus(authEmailFlowsEnabled
+          ? 'ইমেইলে পাঠানো লিংক দিয়ে অ্যাকাউন্ট নিশ্চিত করুন। তারপর এখানে প্রবেশ করুন।'
+          : 'অ্যাকাউন্টে প্রবেশের চেষ্টা করুন। সমস্যা হলে সহায়তা নিন।');
       }
     } catch {
       setStatus('ইন্টারনেট সংযোগ যাচাই করে আবার চেষ্টা করুন।');
@@ -160,7 +164,8 @@ export default function Account() {
       </View>
       <Button title={signingUp ? 'অ্যাকাউন্ট তৈরি করুন' : 'প্রবেশ করুন'} onPress={() => void submit()} disabled={busy} />
       <Button title={signingUp ? 'আগের অ্যাকাউন্টে প্রবেশ করুন' : 'নতুন অ্যাকাউন্ট তৈরি করুন'} onPress={() => { setSigningUp(!signingUp); setStatus(''); }} secondary disabled={busy} />
-      {!signingUp && <Button title="পাসওয়ার্ড ভুলে গেছেন?" onPress={() => router.push('/reset-password')} secondary disabled={busy} />}
+      {authEmailFlowsEnabled && !signingUp && <Button title="পাসওয়ার্ড ভুলে গেছেন?" onPress={() => router.push('/reset-password')} secondary disabled={busy} />}
+      {!authEmailFlowsEnabled && signingUp && <Copy tone="muted">পাসওয়ার্ড নিরাপদে রাখুন। এই সংস্করণে পাসওয়ার্ড পুনরুদ্ধার বন্ধ।</Copy>}
       <Copy tone="muted">সংস্করণ {version}</Copy>
       <Status text={status} busy={busy} />
     </Screen>

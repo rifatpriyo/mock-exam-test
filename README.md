@@ -1,12 +1,32 @@
 # Bangla Mock Prep
 
-Bangla-first Android exam practice for Bangladeshi job candidates. Learners pick a topic, take timed mocks, recover unsent answers, and review their progress. An editorial dashboard lets staff draft, review, and publish pinned question revisions. The mentor explains only the currently reviewed question.
+Bangla-first Android practice for Bangladesh’s job exams. Practice a topic, take a timed mock, recover an interrupted attempt, and review mistakes. Staff use a web dashboard to draft, review, and publish questions.
 
-<img src="docs/screenshots/learner-mock.jpg" width="200" alt="Bangla timed mock with an offline answer queued"> <img src="docs/screenshots/learner-review.jpg" width="200" alt="Approved mentor explanation after a provider failure"> <img src="docs/screenshots/staff-editor.jpg" width="525" alt="Staff question editor beside its live learner preview">
+**[Download the Android APK](https://github.com/rifatpriyo/mock-exam-test/releases/download/v0.1.1-beta.1/bangla-mock-prep-v0.1.1-beta.1.apk)** · [Release notes and SHA-256 checksum](https://github.com/rifatpriyo/mock-exam-test/releases/tag/v0.1.1-beta.1) · [Web demo](https://mock-exam-test.vercel.app/)
 
-## Run the demo
+## Install and try it
 
-Use Node 22 and npm 10. The local demo uses a disposable database, simulated Supabase Auth, and deterministic mentor responses. It requires no cloud account.
+1. Download the APK on an Android 7.0+ device. Open it from Downloads and, if Android prompts, allow installs from the app you opened the file with.
+2. Open **Bangla Mock Prep Staging** and tap **অ্যাকাউন্ট তৈরি করুন**. Use an email address you control and a unique password of at least eight characters. Signup signs you in immediately. Email verification and password reset are paused for this beta, so keep your password somewhere safe.
+3. Try a topic in **অনুশীলন** or open **গণিত প্রস্তুতি মক** under **মক**. You can view the worked solution after submitting and check your results under **অগ্রগতি**.
+
+The APK connects to the hosted beta and needs internet for signup, sign-in, and opening a new mock. Once a mock is open, choices can be saved locally during an interruption. Only answers received by the server by the deadline count toward the score. The beta has a synthetic practice bank and a three-question math mock. The two 20-question launch papers are in editorial review.
+
+[Support](https://mock-exam-test.vercel.app/support) · [Privacy](https://mock-exam-test.vercel.app/privacy) · [Delete a learner account](https://mock-exam-test.vercel.app/delete-account)
+
+## Learner and staff screens
+
+| Timed mock | Answer review |
+| --- | --- |
+| <img src="docs/screenshots/learner-mock.jpg" width="240" alt="Timed mock with a choice saved on the phone while offline"> | <img src="docs/screenshots/learner-review.jpg" width="240" alt="Reviewed question with its approved Bangla worked solution"> |
+
+<img src="docs/screenshots/staff-editor.jpg" width="760" alt="Staff question editor beside the learner preview of a Bangla question">
+
+The staff desk uses editor and reviewer roles. A published mock pins specific question revisions, so later corrections preserve grades on existing attempts. The learner mentor is scoped to the question being reviewed. The hosted beta shows approved explanations. The repo includes a server-side DeepSeek adapter and repeatable Bangla and Banglish evaluation fixtures.
+
+## Run locally on Windows
+
+Use Node.js 22 and npm 10. The self-contained demo uses disposable PostgreSQL, simulated Auth, and deterministic mentor responses.
 
 ```powershell
 npm.cmd ci
@@ -14,9 +34,9 @@ npm.cmd run build:web
 node apps/web/test/android-fixture.mjs --demo
 ```
 
-Keep the demo server running. On Android, tap **অ্যাকাউন্ট তৈরি করুন** and use a test email such as `my-demo@banglamock.test` and a throwaway password of at least eight characters. The demo signs you in immediately and sends no confirmation email. You can also use `learner@banglamock.test` on Android or sign in as `reviewer@banglamock.test` or `editor@banglamock.test` in the [local staff desk](http://127.0.0.1:54332/staff). The seeded password is `BanglaMock-Local-2026`. Restarting the server clears demo accounts and progress.
+Keep the server running. Open the [local staff desk](http://127.0.0.1:54332/staff) as `reviewer@banglamock.test` or `editor@banglamock.test`. The local-only learner is `learner@banglamock.test`. All three use the fixture password `BanglaMock-Local-2026`. Restarting the demo server clears demo accounts and progress.
 
-On Windows with the Android SDK and JDK 17, build the APK from a second terminal. The demo app installs alongside other variants. Apply the USB or emulator port forwards each time the device reconnects.
+For the local Android demo, run these commands in a second terminal with the Android SDK and JDK 17 installed.
 
 ```powershell
 .\apps\mobile\test\build-demo-apk.ps1
@@ -26,17 +46,20 @@ adb install -r .expo/release/bangla-mock-prep-demo.apk
 adb shell am start -n com.banglamockprep.app.local/.MainActivity
 ```
 
-The release record identifies the APK actually built and tested in this workspace. [Candidate status and artifact](docs/RELEASE-CANDIDATE.md)
+| Workspace | Role |
+| --- | --- |
+| [`apps/mobile`](apps/mobile) | Expo Router, secure session storage, and SQLite attempt recovery |
+| [`apps/web`](apps/web) | Next.js API, staff editorial desk, and server-side mentor adapter |
+| [`packages/domain`](packages/domain) | Shared types, scoring rules, and pure domain logic |
+| [`supabase/migrations`](supabase/migrations) | PostgreSQL migrations, authorization, and grading |
 
 ## 60-second demo
 
 | Time | Show |
 | --- | --- |
-| 0–12 s | Sign in as the synthetic learner. Open the published math mock and select an answer. Point to the timer and server confirmation. |
-| 12–30 s | Remove the API forward with `adb reverse --remove tcp:54332` and reopen the app to close its existing connection. Change an answer and show the device-only status. Force-stop and reopen again. Resume on the same question. |
-| 30–43 s | Restore the API forward, wait for server confirmation, then submit. Show the score, unanswered count, and approved explanation in review. |
-| 43–60 s | Switch to the reviewer’s staff session and open the published question revision. Compare its approved explanation with the same revision’s explanation in the learner’s mentor panel. Open the evaluation report to show the tested Bangla and Banglish pairs and approved fallback checks. |
+| 0–12 s | Open the math mock in the Android demo. Choose an answer and point to the timer and server confirmation. |
+| 12–30 s | Run `adb reverse --remove tcp:54332` and reopen the app to close its existing connection. Change an answer and show the device-only status. Force-stop and reopen, then resume the same question. |
+| 30–43 s | Restore the API forward with `adb reverse tcp:54332 tcp:54332`. Wait for confirmation and submit. Show the score, unanswered count, and worked solution. |
+| 43–60 s | In the local staff desk, open the same published revision as the reviewer. Compare its approved explanation with the learner’s and open the AI evaluation report to show the tested Bangla and Banglish cases. |
 
-**Stack** Expo Router, Expo SQLite, Next.js, Supabase Auth and PostgreSQL, TypeScript, and DeepSeek.
-
-[Project specification](docs/PROJECT.md) · [Regression and accessibility reports](docs/QA-RELEASE-CANDIDATE.md) · [AI evaluation](docs/MENTOR-EVALUATION.md) · [Tested mentor output for reviewer demo](docs/MENTOR-DEMO-CASES.json) · [Release operations](docs/RELEASE-OPERATIONS.md)
+[Project specification](docs/PROJECT.md) · [QA and regression](docs/QA-RELEASE-CANDIDATE.md) · [AI evaluation](docs/MENTOR-EVALUATION.md) · [Reviewer demo cases](docs/MENTOR-DEMO-CASES.json) · [Release record](docs/RELEASE-CANDIDATE.md) · [Release operations](docs/RELEASE-OPERATIONS.md)

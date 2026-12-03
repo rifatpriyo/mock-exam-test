@@ -1,11 +1,13 @@
 import 'react-native-url-polyfill/auto';
 import { createClient, processLock, type Session } from '@supabase/supabase-js';
+import Constants from 'expo-constants';
 import * as SecureStore from 'expo-secure-store';
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { AppState } from 'react-native';
 
 const url = process.env.EXPO_PUBLIC_SUPABASE_URL;
 const key = process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+export const authEmailFlowsEnabled = Constants.expoConfig?.extra?.authEmailFlowsEnabled !== false;
 export const auth = url && key ? createClient(url, key, {
   auth: {
     storage: {
@@ -21,7 +23,7 @@ export const auth = url && key ? createClient(url, key, {
 }) : null;
 
 export function recoveryClient() {
-  if (!url || !key) return null;
+  if (!authEmailFlowsEnabled || !url || !key) return null;
   return createClient(url, key, {
     auth: {
       storageKey: 'bangla-mock-prep-recovery',

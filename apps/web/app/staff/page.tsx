@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { isTopic, topics, type EditorialAction, type EditorialStatus } from '@bangla-mock-prep/domain';
-import { authConfig, staffUser } from '../../lib/auth';
+import { authConfig, authEmailFlowsEnabled, staffUser } from '../../lib/auth';
 import { editorialContent, questionPageSize, type StaffMock, type StaffQuestion, type StaffRole } from '../../lib/editorial';
 import { moveContentAction, reviseContentAction, saveMockAction, saveQuestionAction, signIn, signOut } from './actions';
 import { CsvImport, MockForm, PublicationForm, QuestionEditor, StaffNavigation } from './editor-tools';
@@ -117,7 +117,7 @@ export default async function Staff({ searchParams }: { searchParams: Promise<{ 
             <label>ইমেইল<input name="email" type="email" autoComplete="username" required /></label>
             <label>পাসওয়ার্ড<input name="password" type="password" autoComplete="current-password" required /></label>
             <button className="button" type="submit">প্রবেশ করুন</button>
-            <Link href="/staff/recovery">পাসওয়ার্ড ভুলে গেছেন?</Link>
+            {authEmailFlowsEnabled() && <Link href="/staff/recovery">পাসওয়ার্ড ভুলে গেছেন?</Link>}
           </form>
         ) : <p className="notice">স্টাফ ড্যাশবোর্ড চালু করতে Auth এবং ডেটাবেস সংযোগ দিন।</p>)}
         {user && !content && <div className="notice notice-error">

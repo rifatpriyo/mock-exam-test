@@ -3,7 +3,7 @@
     "name": "Bangla Mock Prep",
     "slug": "bangla-mock-prep",
     "owner": "rifatpriyo",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "scheme": "banglamockprep",
     "platforms": ["android"],
     "orientation": "portrait",
@@ -11,7 +11,7 @@
     "icon": "./assets/icon.png",
     "android": {
       "package": "com.banglamockprep.app",
-      "versionCode": 2,
+      "versionCode": 3,
       "adaptiveIcon": { "foregroundImage": "./assets/adaptive-icon.png", "backgroundColor": "#145548" }
     },
     "plugins": ["expo-router", "expo-sqlite", "expo-font", "expo-secure-store",

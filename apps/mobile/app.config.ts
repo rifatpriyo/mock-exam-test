@@ -22,6 +22,6 @@ export default function configure({ config }: ConfigContext): ExpoConfig {
     owner,
     scheme: `banglamockprep${suffix}`,
     android: { ...config.android, package: `com.banglamockprep.app${suffix}` },
-    extra: { ...config.extra, appEnvironment: target, ...(projectId && { eas: { projectId } }) },
+    extra: { ...config.extra, appEnvironment: target, authEmailFlowsEnabled: target !== 'staging', ...(projectId && { eas: { projectId } }) },
   };
 }

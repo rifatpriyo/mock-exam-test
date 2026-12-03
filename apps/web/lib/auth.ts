@@ -4,6 +4,10 @@ import { cookies } from 'next/headers';
 import { currentStaffRole } from './editorial';
 import { HttpError } from './http';
 
+export function authEmailFlowsEnabled() {
+  return process.env.APP_ENV !== 'staging';
+}
+
 export function authConfig() {
   const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_PUBLISHABLE_KEY;

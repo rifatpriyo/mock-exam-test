@@ -1,0 +1,8 @@
+project_id = "bangla-mock-prep-staging"
+
+[auth.email]
+enable_confirmations = false
+
+[auth.hook.send_email]
+enabled = true
+uri = "pg-functions://postgres/prep_private/pause_auth_email"

@@ -1,5 +1,13 @@
 # Bangla Mock Prep release candidate
 
+## GitHub Android beta 0.1.1
+
+The GitHub beta uses the signed EAS staging APK, Android package `com.banglamockprep.app.staging`, and version code 3. Both the [hosted API](https://mock-exam-test.vercel.app/api/health) and Supabase point to staging. The beta signs new learners in immediately and pauses password recovery. The [GitHub release record](https://github.com/rifatpriyo/mock-exam-test/releases/tag/v0.1.1-beta.1) carries the exact source commit, EAS build, checksum, and device checks for that APK.
+
+The downloadable beta has synthetic content and the approved mentor explanations. Physical-device and live-model validation remain pending. The production Android AAB and Google Play rollout are separate.
+
+## Earlier internal candidate 0.1.0
+
 - **Candidate** 0.1.0, Android version code 2
 - **Verification date** December 2, 2026 (Asia/Dhaka)
 - **Base commit** `7fad7a1a86399f74dc2e97506f90d984b0952c59`. The local demo APK includes workspace changes after that commit.
